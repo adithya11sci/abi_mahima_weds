@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion';
 import { useState } from 'react';
 import { wedding, type FunnyPhoto } from '../config/wedding';
+import { LoveTap } from './ui/LoveTap';
 import { SectionHeading } from './ui/SectionHeading';
 
 const TILTS = [-4, 3, -2, 4, -3];
@@ -27,6 +28,7 @@ function Polaroid({ photo, index }: { photo: FunnyPhoto; index: number }) {
         className={`absolute -top-3 left-1/2 h-6 w-24 -translate-x-1/2 rotate-[-3deg] ${TAPE[index % TAPE.length]} shadow-sm`}
         aria-hidden="true"
       />
+      <LoveTap>
       <div className="relative aspect-[4/5] overflow-hidden bg-ivory-200">
         <img
           referrerPolicy="no-referrer"
@@ -44,6 +46,7 @@ function Polaroid({ photo, index }: { photo: FunnyPhoto; index: number }) {
           {photo.sticker}
         </span>
       </div>
+      </LoveTap>
       <figcaption className="mt-3 whitespace-pre-line px-1 font-hand text-[1.35rem] leading-snug text-wine-800">
         {photo.caption}
       </figcaption>

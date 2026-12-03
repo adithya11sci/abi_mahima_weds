@@ -36,7 +36,85 @@ export function Events() {
           light
         />
 
-        <ol ref={listRef} className="relative mx-auto max-w-5xl">
+        {/* Mobile: swipeable ticket cards */}
+        <ol className="no-scrollbar -mx-4 flex snap-x snap-mandatory gap-4 overflow-x-auto px-[8vw] pb-4 md:hidden" aria-label="Events">
+          {visibleEvents.map((ev, i) => {
+            const Icon = ICONS[ev.kind];
+            const { day, month } = formatDayMonth(ev.start);
+            return (
+              <motion.li
+                key={ev.id}
+                className="relative w-[84vw] max-w-[340px] shrink-0 snap-center overflow-hidden rounded-[1.5rem] bg-ivory-50 text-wine-900 shadow-luxe"
+                initial={{ opacity: 0, y: 30, rotate: i % 2 ? 2 : -2 }}
+                whileInView={{ opacity: 1, y: 0, rotate: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.7, delay: i * 0.08, ease }}
+              >
+                {/* ticket header */}
+                <div className="relative flex items-center gap-3 bg-gradient-to-r from-wine-700 to-wine-500 px-4 py-3 text-gold-100">
+                  <div className="flex flex-col items-center leading-none">
+                    <span className="font-display text-3xl font-semibold">{day}</span>
+                    <span className="text-[0.55rem] font-bold tracking-[0.2em]">{month}</span>
+                  </div>
+                  <div className="h-9 w-px bg-gold-200/40" />
+                  <div className="min-w-0 flex-1">
+                    {ev.note && <p className="text-[0.55rem] font-bold uppercase tracking-[0.25em] text-gold-300">{ev.note}</p>}
+                    <h3 className="truncate font-display text-xl font-semibold">{ev.title}</h3>
+                  </div>
+                  <motion.span
+                    className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white/15"
+                    animate={reduce ? undefined : { rotate: [0, -12, 12, 0] }}
+                    transition={{ repeat: Infinity, duration: 2.4, delay: i * 0.3 }}
+                    aria-hidden="true"
+                  >
+                    <Icon className="h-4 w-4" />
+                  </motion.span>
+                </div>
+                {/* perforation */}
+                <div className="relative h-0 border-t-2 border-dashed border-gold-300/60" aria-hidden="true">
+                  <span className="absolute -left-2.5 -top-2.5 h-5 w-5 rounded-full bg-wine-800" />
+                  <span className="absolute -right-2.5 -top-2.5 h-5 w-5 rounded-full bg-wine-800" />
+                </div>
+                <div className="space-y-1.5 px-4 pb-4 pt-3 text-[0.8rem] leading-snug text-wine-900/80">
+                  <p className="flex items-start gap-1.5">
+                    <Clock className="mt-0.5 h-3.5 w-3.5 shrink-0 text-gold-500" aria-hidden="true" />
+                    <span>
+                      {formatEventDate(ev.start).replace(/,? \d{4}$/, '')}
+                      {ev.timeLabel && <> · <strong className="font-semibold">{ev.timeLabel}</strong></>}
+                    </span>
+                  </p>
+                  <p className="flex items-start gap-1.5">
+                    <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-gold-500" aria-hidden="true" />
+                    <span>
+                      <strong className="font-semibold text-wine-800">{ev.venue.name}</strong>, {ev.venue.addressLines.join(' ')}
+                    </span>
+                  </p>
+                  <div className="grid grid-cols-2 gap-2 pt-2">
+                    <a href={directionsUrl(ev.venue)} target="_blank" rel="noopener noreferrer" className="btn-wine !min-h-[40px] !gap-1.5 !px-2 !py-2 !text-[0.6rem] !tracking-[0.12em]">
+                      <Navigation className="h-3 w-3" aria-hidden="true" /> Directions
+                    </a>
+                    <a
+                      href={googleCalendarUrl({ title: ev.title, start: ev.start, end: ev.end, venue: ev.venue })}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn-ghost !min-h-[40px] !gap-1.5 !px-2 !py-2 !text-[0.6rem] !tracking-[0.12em]"
+                    >
+                      <CalendarPlus className="h-3 w-3" aria-hidden="true" /> Calendar
+                    </a>
+                  </div>
+                </div>
+              </motion.li>
+            );
+          })}
+        </ol>
+        {visibleEvents.length > 1 && (
+          <p className="mt-3 text-center text-[0.6rem] font-bold uppercase tracking-[0.25em] text-gold-200/60 md:hidden" aria-hidden="true">
+            Swipe for all {visibleEvents.length} events →
+          </p>
+        )}
+
+        {/* Tablet & desktop: animated vertical timeline */}
+        <ol ref={listRef} className="relative mx-auto hidden max-w-5xl md:block">
           {/* Track + animated fill */}
           <div className="absolute bottom-0 left-5 top-0 w-px bg-gold-300/25 md:left-[calc(50%-0.5px)]" aria-hidden="true" />
           <motion.div

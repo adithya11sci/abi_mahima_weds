@@ -130,7 +130,7 @@ export function Rsvp() {
 
                 <fieldset>
                   <legend className="mb-2 block text-xs font-bold uppercase tracking-[0.2em] text-wine-700">Will you be there?</legend>
-                  <div className="grid gap-3 sm:grid-cols-2">
+                  <div className="grid grid-cols-2 gap-2 sm:gap-3">
                     {[
                       { v: true, label: 'Count me in! 🎉' },
                       { v: false, label: 'Sadly, can’t make it 😢' },
@@ -138,7 +138,7 @@ export function Rsvp() {
                       <label
                         key={String(opt.v)}
                         className={cn(
-                          'flex min-h-[52px] cursor-pointer items-center justify-center rounded-2xl border px-4 py-3 text-center text-sm font-semibold transition',
+                          'flex min-h-[52px] cursor-pointer items-center justify-center rounded-2xl border px-2 py-3 text-center text-[0.78rem] font-semibold leading-tight transition sm:px-4 sm:text-sm',
                           attending === opt.v
                             ? 'border-wine-700 bg-wine-700 text-ivory-100 shadow-luxe'
                             : 'border-gold-300/60 bg-white/70 text-wine-800 hover:border-gold-500',

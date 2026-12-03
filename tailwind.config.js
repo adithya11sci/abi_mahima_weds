@@ -70,8 +70,30 @@ export default {
           '0%': { backgroundPosition: '-200% 0' },
           '100%': { backgroundPosition: '200% 0' },
         },
+        sway: {
+          '0%, 100%': { transform: 'rotate(-5deg)' },
+          '50%': { transform: 'rotate(5deg)' },
+        },
+        flicker: {
+          '0%, 100%': { transform: 'scale(1, 1) skewX(0deg)' },
+          '25%': { transform: 'scale(0.92, 1.08) skewX(-3deg)' },
+          '50%': { transform: 'scale(1.05, 0.94) skewX(2deg)' },
+          '75%': { transform: 'scale(0.96, 1.05) skewX(-1deg)' },
+        },
+        glow: {
+          '0%, 100%': { opacity: '0.55' },
+          '50%': { opacity: '1' },
+        },
+        bob: {
+          '0%, 100%': { transform: 'translateY(0) rotate(-2deg)' },
+          '50%': { transform: 'translateY(-8px) rotate(2deg)' },
+        },
       },
       animation: {
+        sway: 'sway 3.2s ease-in-out var(--delay, 0s) infinite',
+        flicker: 'flicker 0.9s ease-in-out var(--delay, 0s) infinite',
+        glow: 'glow 1.8s ease-in-out var(--delay, 0s) infinite',
+        bob: 'bob 3.5s ease-in-out var(--delay, 0s) infinite',
         fall: 'fall var(--dur) linear var(--delay) infinite',
         twinkle: 'twinkle var(--dur) ease-in-out var(--delay) infinite',
         marquee: 'marquee 40s linear infinite',

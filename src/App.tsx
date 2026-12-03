@@ -1,7 +1,6 @@
 import { MotionConfig } from 'framer-motion';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { wedding } from './config/wedding';
-import { Gate } from './components/Gate';
 import { Hero } from './components/Hero';
 import { Couple } from './components/Couple';
 import { Announcements } from './components/Announcements';
@@ -27,15 +26,8 @@ function useHashRoute() {
 }
 
 function Invitation() {
-  const [stage, setStage] = useState<'gate' | 'opening' | 'open'>('gate');
   const [playing, setPlaying] = useState(false);
   const audioRef = useRef<HTMLAudioElement | null>(null);
-
-  // Lock scroll while the curtains are closed.
-  useEffect(() => {
-    document.body.classList.toggle('locked', stage !== 'open');
-    if (stage === 'gate') window.scrollTo(0, 0);
-  }, [stage]);
 
   const startMusic = useCallback(() => {
     if (!wedding.music) return;
@@ -61,21 +53,10 @@ function Invitation() {
 
   useEffect(() => () => audioRef.current?.pause(), []);
 
-  const entered = stage !== 'gate';
-
   return (
     <>
-      {stage !== 'open' && (
-        <Gate
-          onEnter={() => {
-            setStage('opening');
-            startMusic(); // runs inside the click handler → allowed by autoplay policies
-          }}
-          onRevealed={() => setStage('open')}
-        />
-      )}
-      <main aria-hidden={!entered}>
-        <Hero entered={entered} />
+      <main>
+        <Hero />
         <Couple />
         <CaughtOnCamera />
         <Announcements />
@@ -87,7 +68,8 @@ function Invitation() {
         <Rsvp />
         <Finale />
       </main>
-      {entered && wedding.music && <MusicToggle playing={playing} onToggle={toggleMusic} />}
+      {/* Music only ever starts when the guest taps this button (browser autoplay rules). */}
+      {wedding.music && <MusicToggle playing={playing} onToggle={toggleMusic} />}
     </>
   );
 }

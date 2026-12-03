@@ -70,7 +70,9 @@ Guests can only *insert* RSVPs. Only accounts listed as admins can read them, wh
 - The link preview (WhatsApp, Instagram) already uses the couple photo CDJ00080. To change it, edit `PREVIEW_IMAGE` in `vite.config.ts`.
 
 ## Features
-- **Curtain entrance:** velvet curtains open when the guest taps "Enter". Music only starts after that tap.
+- **Opens straight away:** there's no entry screen. The couple photo, the names and small floating animated stickers appear as soon as the page loads. If music is added, it only plays when the guest taps the music button.
+- **Indian touches, all animated in code:** a swaying marigold toran (flower garland) and flickering diyas (oil lamps). Double-tapping any photo sends a burst of hearts.
+- **Built for phones first:** the bride and groom sit side by side, announcements and buttons are two to a row, and the events, funny photos and polls are cards you swipe sideways.
 - **Couple section:** portraits with parallax, a clip-path reveal and names that animate letter by letter.
 - **Announcements:** a "breaking news" ticker, announcement cards, a Drama-Meter™, and a "ready to celebrate?" check with emoji bursts.
 - **Events timeline:** a scroll-filled timeline. Each event has Google Maps directions and an "Add to Google Calendar" link.

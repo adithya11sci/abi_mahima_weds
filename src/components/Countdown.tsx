@@ -1,6 +1,7 @@
 import { AnimatePresence, motion } from 'framer-motion';
 import { wedding } from '../config/wedding';
 import { useCountdown } from '../hooks/useCountdown';
+import { DiyaRow } from './ui/Diya';
 import { Petals } from './ui/Petals';
 import { Ornament } from './ui/SectionHeading';
 
@@ -65,6 +66,7 @@ export function Countdown() {
             </div>
           )}
         </div>
+        <DiyaRow count={5} className="mt-8 sm:mt-12" />
       </div>
     </section>
   );

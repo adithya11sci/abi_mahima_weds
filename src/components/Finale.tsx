@@ -3,7 +3,9 @@ import { useState } from 'react';
 import { Check, Share2 } from 'lucide-react';
 import { wedding } from '../config/wedding';
 import { copyText } from '../lib/utils';
+import { DiyaRow } from './ui/Diya';
 import { Monogram } from './ui/Monogram';
+import { Toran } from './ui/Toran';
 import { Petals, Sparkles } from './ui/Petals';
 
 const ease: [number, number, number, number] = [0.22, 1, 0.36, 1];
@@ -34,14 +36,15 @@ export function Finale() {
   const lines = ['Two Families.', 'One Celebration.', 'A Lifetime of Memories.'];
 
   return (
-    <section id="finale" className="velvet relative overflow-hidden px-5 pb-10 pt-20 text-center sm:px-6 sm:py-28 md:py-40" aria-labelledby="finale-title">
+    <section id="finale" className="velvet relative overflow-hidden px-5 pb-10 pt-28 text-center sm:px-6 sm:pb-28 sm:pt-36 md:pb-40" aria-labelledby="finale-title">
+      <Toran />
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(207,169,106,.25),transparent_65%)]" />
       <Sparkles count={30} />
       <Petals count={12} />
 
       <div className="relative mx-auto max-w-4xl">
         <motion.div initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }}>
-          <Monogram className="mx-auto w-24 text-[13px] sm:w-28" />
+          <Monogram className="mx-auto w-20 text-[11px] sm:w-28 sm:text-[13px]" />
         </motion.div>
 
         <h2 id="finale-title" className="mt-8 font-display text-[2.2rem] font-semibold leading-tight text-ivory-100 sm:mt-10 sm:text-6xl md:text-7xl">
@@ -69,8 +72,10 @@ export function Finale() {
           Your presence will make our celebration complete.
         </motion.p>
 
+        <DiyaRow className="mt-8 sm:mt-10" />
+
         <motion.div
-          className="mt-12"
+          className="mt-6 sm:mt-10"
           initial={{ opacity: 0, scale: 0.9 }}
           whileInView={{ opacity: 1, scale: 1 }}
           viewport={{ once: true }}

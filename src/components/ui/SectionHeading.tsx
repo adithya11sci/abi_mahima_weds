@@ -20,7 +20,7 @@ export function SectionHeading({ eyebrow, title, subtitle, light, id }: Props) {
       transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
     >
       <p className="eyebrow">{eyebrow}</p>
-      <Ornament className="mx-auto my-4 sm:my-5" />
+      <Ornament className="mx-auto my-3 !w-28 sm:my-5 sm:!w-40" />
       <h2
         id={id}
         className={cn(

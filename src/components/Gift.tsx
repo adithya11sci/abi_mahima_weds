@@ -27,7 +27,7 @@ function upiLink(upiId: string) {
 function CopyButton({ value, label }: { value: string; label: string }) {
   const { status, copy } = useCopy();
   return (
-    <button type="button" onClick={() => copy(value)} className="btn-ghost-light w-full sm:w-auto" aria-live="polite">
+    <button type="button" onClick={() => copy(value)} className="btn-ghost-light w-full !px-2 !text-[0.62rem] !tracking-[0.12em] sm:w-auto sm:!px-6 sm:!text-xs sm:!tracking-[0.2em]" aria-live="polite">
       {status === 'copied' ? <Check className="h-4 w-4" aria-hidden="true" /> : <Copy className="h-4 w-4" aria-hidden="true" />}
       {status === 'copied' ? 'Copied!' : status === 'failed' ? 'Copy failed' : label}
     </button>
@@ -66,14 +66,14 @@ export function Gift() {
             >
               ₹{inr.format(gift.amount)}
             </motion.p>
-            <p className="mt-6 text-base leading-relaxed text-ivory-200/80">
+            <p className="mt-4 text-sm leading-relaxed text-ivory-200/80 sm:mt-6 sm:text-base">
               Your presence is the biggest gift. But if you’re feeling extra generous, we’ve made it easy!{' '}
               <span aria-hidden="true">😎</span>
             </p>
 
-            <div className="mt-6 rounded-2xl border border-gold-300/25 bg-black/10 p-4 text-left">
+            <div className="mt-4 rounded-2xl border border-gold-300/25 bg-black/10 p-3 text-left sm:mt-6 sm:p-4">
               <p className="flex items-center gap-2 text-[0.65rem] font-bold uppercase tracking-[0.2em] text-gold-300">
-                <Smartphone className="h-4 w-4" aria-hidden="true" /> UPI mobile number
+                <Smartphone className="h-3.5 w-3.5" aria-hidden="true" /> UPI mobile number
               </p>
               <p className="mt-1 font-display text-[1.9rem] tracking-wider text-ivory-100 sm:text-3xl">
                 {gift.mobile.replace(/(\d{5})(\d{5})/, '$1 $2')}
@@ -88,16 +88,16 @@ export function Gift() {
               )}
             </div>
 
-            <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+            <div className="mt-4 grid grid-cols-2 gap-2 sm:mt-6 sm:flex sm:flex-wrap sm:gap-3">
               {gift.upiId && (
-                <a href={upiLink(gift.upiId)} className="btn-gold w-full sm:w-auto md:hidden">
+                <a href={upiLink(gift.upiId)} className="btn-gold col-span-2 w-full sm:w-auto md:hidden">
                   <GiftIcon className="h-4 w-4" aria-hidden="true" /> Pay ₹{gift.amount} via UPI
                 </a>
               )}
               {gift.upiId && <CopyButton value={gift.upiId} label="Copy UPI ID" />}
               <CopyButton value={gift.mobile} label="Copy number" />
             </div>
-            <p className="mt-4 text-xs leading-relaxed text-ivory-200/50">
+            <p className="mt-3 text-[0.68rem] leading-relaxed text-ivory-200/50 sm:mt-4 sm:text-xs">
               Please verify the payee name in your UPI app before paying. Payments go directly to the family — this site
               never sees or confirms transactions.
             </p>
@@ -125,10 +125,10 @@ export function Gift() {
                 <p className="mt-1 text-[0.7rem] text-wine-900/60">GPay · PhonePe · Paytm · BHIM</p>
               </motion.figure>
             ) : (
-              <div className="w-full max-w-[300px] rounded-[1.75rem] border border-gold-300/30 bg-black/10 p-8 text-center">
-                <GiftIcon className="mx-auto h-14 w-14 text-gold-300" aria-hidden="true" />
-                <p className="mt-4 font-display text-2xl italic text-ivory-100">Open any UPI app</p>
-                <p className="mt-2 text-sm leading-relaxed text-ivory-200/70">
+              <div className="flex w-full max-w-[300px] items-center gap-3 rounded-2xl border border-gold-300/30 bg-black/10 p-4 text-left sm:block sm:rounded-[1.75rem] sm:p-8 sm:text-center">
+                <GiftIcon className="h-8 w-8 shrink-0 animate-bob text-gold-300 sm:mx-auto sm:h-14 sm:w-14" aria-hidden="true" />
+                <p className="font-display text-lg italic text-ivory-100 sm:mt-4 sm:text-2xl">Open any UPI app</p>
+                <p className="mt-1 text-[0.78rem] leading-relaxed text-ivory-200/70 sm:mt-2 sm:text-sm">
                   Choose “Pay to phone number”, enter the number shown, and send ₹{gift.amount} with your blessings.
                 </p>
               </div>
