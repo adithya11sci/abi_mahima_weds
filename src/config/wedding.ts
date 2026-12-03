@@ -260,8 +260,7 @@ export const wedding = {
     {
       src: '/photos/candid-12.jpg',
       alt: 'Mahimaa smiling at Abimanyu while he looks away grinning, on the engagement stage',
-      caption: 'Her: looking at him with love.
-Him: looking at the buffet counter.',
+      caption: 'Her: looking at him with love.\nHim: looking at the buffet counter.',
       sticker: '🍛',
       position: '50% 55%',
     },
