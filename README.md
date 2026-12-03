@@ -1,6 +1,6 @@
 # Mahimaa ❤️ Abimanyu — Wedding Invitation Website
 
-An interactive wedding invitation website built with React, TypeScript, Vite, Tailwind CSS and Framer Motion. RSVPs are stored in Supabase.
+An interactive wedding invitation website built with React, TypeScript, Vite, Tailwind CSS and Framer Motion. Poll votes are stored in Supabase. (The RSVP form is turned off; to bring it back, add `<Rsvp />` in `src/App.tsx`.)
 
 ## Quick start
 
@@ -78,7 +78,7 @@ Guests can only *insert* RSVPs. Only accounts listed as admins can read them, wh
 - **Events timeline:** a scroll-filled timeline. Each event has Google Maps directions and an "Add to Google Calendar" link.
 - **Venues:** a tab for each venue, with an embedded map, directions (opens the Maps app on phones) and copy address.
 - **Countdown:** flip-style digits. At zero it shows "THE CELEBRATION HAS BEGUN! 🎉".
-- **Caught on Camera:** 11 tilted polaroids of the couple's own candid photos (in `public/photos/candid-*.jpg`) with handwritten joke captions. Swipe through them on phones.
+- **Caught on Camera:** 10 tilted polaroids of the couple's own candid photos (in `public/photos/candid-*.jpg`) with handwritten joke captions. Swipe through them on phones.
 - **The Great Wedding Poll:** six funny polls with live results, a progress bar, and a "Certified Wedding Gossip Expert" badge for answering all of them.
-- **Gift box:** UPI gift section. **RSVP:** saves to Supabase. **Closing section:** share button with native share and copy-link fallback.
+- **Gift box:** UPI gift section. **Closing section:** share button with native share and copy-link fallback.
 - **Accessibility:** respects `prefers-reduced-motion`, uses semantic landmarks and labelled controls, and has 44 px touch targets.

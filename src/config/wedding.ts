@@ -258,11 +258,12 @@ export const wedding = {
       position: '50% 72%',
     },
     {
-      src: '/photos/candid-09.jpg',
-      alt: 'Mahimaa and Abimanyu smiling at a restaurant table',
-      caption: 'The secret behind this relationship? Food dates. Many, many food dates.',
-      sticker: '🍕',
-      position: '50% 30%',
+      src: '/photos/candid-12.jpg',
+      alt: 'Mahimaa smiling at Abimanyu while he looks away grinning, on the engagement stage',
+      caption: 'Her: looking at him with love.
+Him: looking at the buffet counter.',
+      sticker: '🍛',
+      position: '50% 55%',
     },
     {
       src: '/photos/candid-03.jpg',
@@ -301,13 +302,6 @@ export const wedding = {
       caption: 'Walking into their biggest meeting yet: Marriage, 2027.',
       sticker: '💼',
       position: '50% 75%',
-    },
-    {
-      src: '/photos/candid-04.jpg',
-      alt: 'Abimanyu and Mahimaa standing side by side in a corridor',
-      caption: 'Standing like they’ve just been called to the principal’s office.',
-      sticker: '🏫',
-      position: '50% 35%',
     },
     {
       src: '/photos/candid-01.jpg',

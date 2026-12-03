@@ -11,7 +11,6 @@ import { Location } from './components/Location';
 import { CaughtOnCamera } from './components/CaughtOnCamera';
 import { Polls } from './components/Polls';
 import { Gift } from './components/Gift';
-import { Rsvp } from './components/Rsvp';
 import { Finale } from './components/Finale';
 import { MusicToggle } from './components/MusicToggle';
 import { Admin } from './components/Admin';
@@ -77,7 +76,6 @@ function Invitation() {
         <Countdown />
         <Location />
         <Gift />
-        <Rsvp />
         <Finale />
       </main>
       {/* Music only ever starts when the guest taps this button (browser autoplay rules). */}
