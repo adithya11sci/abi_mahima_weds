@@ -1,0 +1,120 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    @apply bg-ivory-100 font-sans text-wine-900 antialiased;
+    overflow-x: hidden;
+  }
+  body.locked {
+    overflow: hidden;
+  }
+  ::selection {
+    @apply bg-gold-300 text-wine-900;
+  }
+  :focus-visible {
+    outline: 2px solid theme('colors.gold.400');
+    outline-offset: 3px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+    }
+  }
+}
+
+@layer components {
+  .section {
+    @apply relative px-4 py-24 sm:px-6 md:py-32;
+  }
+  .container-luxe {
+    @apply mx-auto w-full max-w-6xl;
+  }
+  .eyebrow {
+    @apply font-sans text-[0.7rem] font-bold uppercase tracking-luxe text-gold-500;
+  }
+  .text-gold-foil {
+    background: linear-gradient(100deg, #94703a 0%, #deC08a 25%, #f6ecd9 45%, #cfa96a 60%, #94703a 100%);
+    background-size: 200% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    @apply animate-shimmer;
+  }
+  .btn {
+    @apply relative inline-flex min-h-[44px] items-center justify-center gap-2 overflow-hidden rounded-full px-6 py-3 text-xs font-bold uppercase tracking-[0.2em] transition duration-300 disabled:cursor-not-allowed disabled:opacity-60;
+  }
+  .btn-gold {
+    @apply btn bg-gradient-to-r from-gold-500 via-gold-300 to-gold-500 text-wine-900 shadow-glow hover:brightness-110;
+  }
+  .btn-wine {
+    @apply btn bg-wine-700 text-ivory-100 hover:bg-wine-600;
+  }
+  .btn-ghost {
+    @apply btn border border-gold-400/60 text-wine-700 hover:bg-gold-100/60;
+  }
+  .btn-ghost-light {
+    @apply btn border border-gold-300/50 text-ivory-100 hover:bg-white/10;
+  }
+  .card-luxe {
+    @apply relative rounded-[1.75rem] border border-gold-300/40 bg-ivory-50/80 shadow-luxe backdrop-blur;
+  }
+  .gold-rule {
+    @apply h-px w-full bg-gradient-to-r from-transparent via-gold-400 to-transparent;
+  }
+  .input-luxe {
+    @apply w-full rounded-2xl border border-gold-300/60 bg-white/70 px-4 py-3 text-base text-wine-900 placeholder:text-wine-900/35 transition focus:border-gold-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-gold-300/50;
+  }
+}
+
+/* Subtle paper grain over everything (pure CSS, no image request). */
+.grain::after {
+  content: '';
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  opacity: 0.05;
+  mix-blend-mode: multiply;
+  background-image: radial-gradient(rgba(46, 8, 23, 0.9) 0.6px, transparent 0.6px);
+  background-size: 3px 3px;
+}
+
+/* Velvet curtain fabric */
+.velvet {
+  background:
+    repeating-linear-gradient(
+      90deg,
+      rgba(0, 0, 0, 0.28) 0px,
+      rgba(255, 255, 255, 0.04) 22px,
+      rgba(0, 0, 0, 0.32) 44px
+    ),
+    linear-gradient(180deg, #621530 0%, #4a0f25 55%, #2e0817 100%);
+}
+
+/* Jaali-inspired lattice pattern */
+.jaali {
+  background-image:
+    radial-gradient(circle at 50% 50%, transparent 38%, rgba(207, 169, 106, 0.16) 39%, rgba(207, 169, 106, 0.16) 41%, transparent 42%),
+    radial-gradient(circle at 0 0, transparent 38%, rgba(207, 169, 106, 0.16) 39%, rgba(207, 169, 106, 0.16) 41%, transparent 42%),
+    radial-gradient(circle at 100% 100%, transparent 38%, rgba(207, 169, 106, 0.16) 39%, rgba(207, 169, 106, 0.16) 41%, transparent 42%);
+  background-size: 56px 56px;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  scrollbar-width: none;
+}

@@ -1,0 +1,74 @@
+# Mahimaa ❤️ Abimanyu — Wedding Invitation Website
+
+An interactive wedding invitation website built with React, TypeScript, Vite, Tailwind CSS and Framer Motion. RSVPs are stored in Supabase.
+
+## Quick start
+
+```bash
+npm install
+cp .env.example .env.local   # then fill in the Supabase keys
+npm run dev                  # http://localhost:5173
+npm run build                # production build in /dist
+```
+
+You need Node.js 18 or newer.
+
+## Editing content: one file
+
+All names, dates, venues, photos, payment details and copy are in **`src/config/wedding.ts`**.
+
+| What | Where in `wedding.ts` | Behaviour when empty |
+|---|---|---|
+| Bride and groom photos | `bride.photo`, `groom.photo` | A gold initial crest is shown instead. No stand-in faces. |
+| Hero couple photo | `heroPhoto` | The bride and groom portraits are shown instead |
+| Engagement, Mehendi, Haldi | `events[]` → `start`, `venue`, `timeLabel` | The event stays hidden until it has both a date and a venue |
+| Gallery | `gallery[]` | The whole section and its nav link are hidden |
+| Background music | `music` | The music toggle is hidden |
+| UPI QR | `gift.qrImage` | Step-by-step "pay to phone number" instructions are shown instead |
+| UPI ID | `gift.upiId`, `gift.payeeName` | The "Pay via UPI" and "Copy UPI ID" buttons are hidden |
+
+When you run `npm run dev`, the browser console lists everything that hasn't been provided yet.
+
+Put images in `public/photos/` and reference them as `/photos/name.jpg`. Keep each one under about 400 KB (WebP or JPG, at most 2000 px on the long edge).
+
+### Already filled in from the printed invitation
+- Reception: Sunday 31 Jan 2027, 6:00 pm onwards, Sri Venkataachalapathy Palace A/c, Veppampattu, Chennai
+- Wedding (Muhurtham): Monday 1 Feb 2027, 6:00–7:20 am, same venue
+- Reception at Madurai: Saturday 6 Feb 2027, 5:00 pm onwards, IMA Hall, Panagal Road, Madurai (near Madurai Medical College)
+
+Check that the map pins land on the right buildings. If one doesn't, change that venue's `mapsQuery`, or replace it with the place name exactly as Google Maps shows it.
+
+## UPI gift (₹400): read before deploying
+- The site **never** works out a UPI ID or QR from the phone number. Add the family's own QR image and verified UPI ID.
+- The "Pay via UPI" button is a standard `upi://pay` link. It only shows on phones, because desktops can't open UPI apps.
+- The site never shows "payment successful", because it has no way of knowing whether a payment happened.
+- Before sharing the link, test it yourself: scan the QR, check that the payee name is right, and send ₹1.
+
+## RSVP backend (Supabase)
+1. Create a free project at supabase.com.
+2. Open the SQL Editor and run [`supabase/schema.sql`](supabase/schema.sql).
+3. Go to Project Settings → API and copy the URL and the anon key into `.env.local` (and into your hosting provider's environment variables).
+4. Admin dashboard:
+   - In Authentication → Users, add a user with an email and password.
+   - Run `insert into rsvp_admins (email) values ('that@email');`
+   - Open `/#/admin` and sign in. You can see all responses and the expected headcount, and export them as CSV.
+   - Turn off public sign-ups in Authentication settings.
+
+Guests can only *insert* RSVPs. Only accounts listed as admins can read them, which is enforced by row-level security. If Supabase isn't configured, the form shows an error instead of a fake success message.
+
+## Deploying on Vercel
+1. Push this folder to a GitHub repo, then on vercel.com choose **Add New → Project** and import it. Vercel detects Vite automatically (build command `npm run build`, output folder `dist`).
+2. Under **Settings → Environment Variables**, add the three variables below, then redeploy.
+- Set `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY` and `VITE_SITE_URL`.
+- Add a 1200×630 `public/og-image.png` (ideally a couple photo with names and date). WhatsApp and Instagram show it as the link preview once `VITE_SITE_URL` is set.
+
+## Features
+- **Curtain entrance:** velvet curtains open when the guest taps "Enter". Music only starts after that tap.
+- **Couple section:** portraits with parallax, a clip-path reveal and names that animate letter by letter.
+- **Announcements:** a "breaking news" ticker, announcement cards, a Drama-Meter™, and a "ready to celebrate?" check with emoji bursts.
+- **Events timeline:** a scroll-filled timeline. Each event has Google Maps directions and an "Add to Google Calendar" link.
+- **Venues:** a tab for each venue, with an embedded map, directions (opens the Maps app on phones) and copy address.
+- **Countdown:** flip-style digits. At zero it shows "THE CELEBRATION HAS BEGUN! 🎉".
+- **Gallery:** masonry layout with category filters, lazy loading, and a lightbox with swipe and keyboard controls.
+- **Gift box:** UPI gift section. **RSVP:** saves to Supabase. **Closing section:** share button with native share and copy-link fallback.
+- **Accessibility:** respects `prefers-reduced-motion`, uses semantic landmarks and labelled controls, and has 44 px touch targets.
