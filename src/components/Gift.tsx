@@ -26,6 +26,17 @@ function upiLink(upiId: string, amount: number) {
   return `upi://pay?${params.toString()}`;
 }
 
+/** Live, cheeky reaction to whatever amount the guest types. */
+function amountReaction(amount: number): { tier: string; text: string } {
+  if (amount <= 0) return { tier: 'zero', text: 'Zero? Bold move. Your blessings have been noted… in pencil. ✏️😶' };
+  if (amount < 500) return { tier: 'low', text: 'Budget-friendly blessings! The couple respects your financial discipline. 📉🙏' };
+  if (amount < 1000) return { tier: 'classic', text: 'Classic choice! The perfect balance between love and your monthly EMI. 😌' };
+  if (amount < 2000) return { tier: 'generous', text: 'Ooh, generous! You’ve been upgraded to the front row. 🪑✨' };
+  if (amount < 5000) return { tier: 'vip', text: 'VIP alert! An extra sweet at the buffet is being reserved for you. 🍬👑' };
+  if (amount < 10000) return { tier: 'legend', text: 'Legend status! The couple may name their Wi-Fi after you. 📶❤️' };
+  return { tier: 'sponsor', text: 'Wait… are you the official sponsor? Please come on stage. 🎤🏆' };
+}
+
 function CopyButton({ value, label }: { value: string; label: string }) {
   const { status, copy } = useCopy();
   return (
@@ -234,6 +245,20 @@ export function Gift() {
                         />
                       </span>
                     </label>
+                    <div className="mt-2 min-h-[2.75rem] text-left" aria-live="polite">
+                      <AnimatePresence mode="wait">
+                        <motion.p
+                          key={amountReaction(amount).tier}
+                          className="font-hand text-[1.25rem] leading-snug text-gold-200 sm:text-[1.4rem]"
+                          initial={{ opacity: 0, y: 8, rotate: -1 }}
+                          animate={{ opacity: 1, y: 0, rotate: 0 }}
+                          exit={{ opacity: 0, y: -6 }}
+                          transition={{ duration: 0.3 }}
+                        >
+                          {amountReaction(amount).text}
+                        </motion.p>
+                      </AnimatePresence>
+                    </div>
 
                     <div className="mt-4 rounded-2xl border border-gold-300/25 bg-black/10 p-3 text-left sm:mt-6 sm:p-4">
                       <p className="flex items-center gap-2 text-[0.65rem] font-bold uppercase tracking-[0.2em] text-gold-300">
@@ -263,6 +288,9 @@ export function Gift() {
                         <CopyButton value={gift.mobile} label="Copy number" />
                       </div>
                     </div>
+                    <p className="mt-4 font-hand text-[1.15rem] leading-snug text-ivory-200/80 sm:text-xl">
+                      P.S. No pressure… but the groom is checking his phone every 5 minutes. 👀📱
+                    </p>
                     <p className="mt-3 text-[0.68rem] leading-relaxed text-ivory-200/50 sm:mt-4 sm:text-xs">
                       Please verify the payee name in your UPI app before paying. Payments go directly to the family — this
                       site never sees or confirms transactions.
@@ -272,7 +300,7 @@ export function Gift() {
                   <div className="flex justify-center">
                     {gift.qrImage ? (
                       <motion.figure
-                        className="w-full max-w-[300px] rounded-[1.75rem] bg-ivory-50 p-5 text-center shadow-glow"
+                        className="relative w-full max-w-[300px] rounded-[1.75rem] bg-ivory-50 p-5 text-center shadow-glow"
                         initial={{ rotate: -6, opacity: 0 }}
                         animate={{ rotate: 0, opacity: 1 }}
                         transition={{ type: 'spring', stiffness: 120, damping: 14, delay: 0.4 }}
@@ -284,6 +312,14 @@ export function Gift() {
                           className="mx-auto w-full rounded-xl object-contain"
                         />
                         <figcaption className="mt-2 text-[0.7rem] font-semibold text-wine-900/60">GPay · PhonePe · Paytm · BHIM</figcaption>
+                        <p className="mt-1 font-hand text-lg leading-snug text-wine-700">
+                          Side effects of scanning: instant good karma &amp; a happy couple. ✨
+                        </p>
+                        <span className="absolute -right-3 -top-4 rotate-12 sm:-right-5" aria-hidden="true">
+                          <span className="block animate-bob rounded-full border-2 border-white bg-wine-600 px-3 py-1.5 font-hand text-base leading-none text-gold-100 shadow-lg">
+                            Shagun HQ 🏦
+                          </span>
+                        </span>
                       </motion.figure>
                     ) : (
                       <motion.div
