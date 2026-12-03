@@ -47,9 +47,12 @@ export interface WeddingEvent {
 }
 
 export interface GalleryPhoto {
+  /** Grid-sized image (keep it light for mobile). */
   src: string;
+  /** Optional high-resolution version for the full-screen viewer. */
+  full?: string;
   alt: string;
-  category: 'Bride' | 'Groom' | 'Couple' | 'Pre-wedding' | 'Candid';
+  category: 'Bride' | 'Groom' | 'Couple' | 'Engagement' | 'Pre-wedding' | 'Candid';
 }
 
 // ── Venues (taken verbatim from the printed invitation) ─────────────────────
@@ -75,6 +78,40 @@ const maduraiVenue: Venue = {
  */
 export const drive = (id: string, width = 1600) => `https://lh3.googleusercontent.com/d/${id}=w${width}`;
 
+/** Gallery entry from a Drive file ID: light image for the grid, sharp one for the viewer. */
+const shot = (id: string, alt: string, category: GalleryPhoto['category']): GalleryPhoto => ({
+  src: drive(id, 800),
+  full: drive(id, 2000),
+  alt,
+  category,
+});
+
+// Photos from the engagement shoot (Drive folder "Sabarees"), referenced by file name → ID.
+const PHOTOS = {
+  CDJ00005: '156aDqmw0ANSNO2CWwJo1GIf-_diT-vAA',
+  CDJ00015: '1vevbgv2W8mGxwkm44DtIQwoXtvtgdoIY',
+  CDJ00020: '1e7PF3dPjILGsWb3T1nWmVDsRamOQEL3P',
+  CDJ00030: '1m698-JHAQvrJrPyEwVGWtcsQF4RCwToI',
+  CDJ00035: '1vxQ-6mkiTxzEMkIwJZ1xF6iXgqp7nL8v',
+  CDJ00040: '1ZKCMgGejYaTeEgjxpUXRn25SVr310IuT',
+  CDJ00050: '1hmYAcVBW4j69J1HrRSXjEdH2IvnlNnFY',
+  CDJ00060: '1YzSHD9-aIMSQbV87FIcb_FpbfxLNMfI6',
+  CDJ00065: '1IIcdLn_H5I6RhZ_oWlx3m9XHjlT7dyum',
+  CDJ00070: '1rvZ_6Dh79XrVA8QdMML5o-sLgvcGsVL0',
+  CDJ00075: '1wOsHcd5YsWgQ0BCjCXeILmSKVqEvsgpd',
+  CDJ00080: '1u-s_AM5b6RNDrNiyX3oyKB_yyocaWNit',
+  CDJ00085: '1-hnSDbDNtr4vW3unfnlZUaywmXH0HEW8',
+  CDJ00090: '1cPw3lx6EDXnSM3rZQaBHeF3aDjQqAJhZ',
+  CDJ00095: '1CnSDD453VsCbqVXUY5WPeQPMcO1LF4TT',
+  CDJ00100: '11LDU94I3CjIvAi21U5Gzm07zW5Y2d-9W',
+  CDJ00105: '1LStUPLH9cfIjV4vivhPZnRGnIL2qsN8N',
+  CDJ00110: '1YiTftJjYdVszlmJ8O3GM-noPfSDUpHV5',
+  CDJ09705: '1egdzygV-kWaQ5LftJ8RkCAkn8ptNzmZm',
+  CDJ09725: '1-1r6kgWeHgOjCeHX23GpjxK9vIJaDTx1',
+  CDJ09735: '15jV3YLTAWRixBIOHQhZDlaTN1XrrV56g',
+  CDJ09745: '1_wsWMciLGqzBAmStUXcKO6zsMNpwP-1n',
+};
+
 export const wedding = {
   site: {
     title: 'Mahimaa & Abimanyu · 1 February 2027',
@@ -86,8 +123,8 @@ export const wedding = {
     shortName: 'Abimanyu',
     fullName: 'E. Abimanyu',
     qualification: 'B.E.',
-    /** e.g. '/photos/groom.jpg' */
-    photo: null as string | null,
+    /** Drive photo or a local path such as '/photos/groom.jpg' */
+    photo: drive(PHOTOS.CDJ00060) as string | null,
     title: 'The Groom',
     quip: 'Officially promoted from Single to Husband. No resignation policy.',
   },
@@ -96,14 +133,14 @@ export const wedding = {
     shortName: 'Mahimaa',
     fullName: 'M.B. Mahimaa',
     qualification: 'B.E.',
-    /** e.g. '/photos/bride.jpg' */
-    photo: null as string | null,
+    /** Drive photo or a local path such as '/photos/bride.jpg' */
+    photo: drive(PHOTOS.CDJ00015) as string | null,
     title: 'The Bride',
     quip: 'Beautiful, talented, and now officially in charge of the remote.',
   },
 
   /** Optional hero couple photo, e.g. '/photos/couple-hero.jpg'. */
-  heroPhoto: null as string | null,
+  heroPhoto: drive(PHOTOS.CDJ00080) as string | null,
 
   coupleStory:
     'Two different personalities, one beautiful journey, and countless memories waiting to happen.',
@@ -211,8 +248,28 @@ export const wedding = {
     qrImage: null as string | null,
   },
 
-  /** Add real photos here. The gallery section stays hidden while this is empty. */
-  gallery: [] as GalleryPhoto[],
+  /** Real photos only. The gallery section stays hidden while this is empty. */
+  gallery: [
+    shot(PHOTOS.CDJ00085, 'Mahimaa and Abimanyu sharing a quiet moment', 'Couple'),
+    shot(PHOTOS.CDJ00005, 'Mahimaa in a pink and orange silk saree', 'Bride'),
+    shot(PHOTOS.CDJ00105, 'Mahimaa and Abimanyu laughing together', 'Couple'),
+    shot(PHOTOS.CDJ00065, 'Abimanyu smiling in a cream kurta', 'Groom'),
+    shot(PHOTOS.CDJ00110, 'The couple showing their engagement rings', 'Engagement'),
+    shot(PHOTOS.CDJ00040, 'Mahimaa, bridal portrait', 'Bride'),
+    shot(PHOTOS.CDJ00090, 'Abimanyu and Mahimaa, candid', 'Couple'),
+    shot(PHOTOS.CDJ09725, 'Mahimaa and Abimanyu greeting guests at the engagement', 'Engagement'),
+    shot(PHOTOS.CDJ00020, 'Mahimaa adjusting her earrings', 'Bride'),
+    shot(PHOTOS.CDJ00100, 'Abimanyu and Mahimaa looking at each other', 'Couple'),
+    shot(PHOTOS.CDJ00070, 'Abimanyu, full-length portrait', 'Groom'),
+    shot(PHOTOS.CDJ09735, 'Exchange of garlands at the engagement', 'Engagement'),
+    shot(PHOTOS.CDJ00035, 'Bridal jewellery details', 'Bride'),
+    shot(PHOTOS.CDJ00075, 'Mahimaa and Abimanyu, couple portrait', 'Couple'),
+    shot(PHOTOS.CDJ09705, 'The engagement rings', 'Engagement'),
+    shot(PHOTOS.CDJ00050, 'Mahimaa, profile portrait', 'Bride'),
+    shot(PHOTOS.CDJ00095, 'The couple sharing a smile', 'Couple'),
+    shot(PHOTOS.CDJ09745, 'Mahimaa and Abimanyu after exchanging garlands', 'Engagement'),
+    shot(PHOTOS.CDJ00030, 'Mahimaa, smiling portrait', 'Bride'),
+  ] as GalleryPhoto[],
 
   announcements: [
     { emoji: '📺', tag: 'Breaking News', text: 'Two people have decided to share one Netflix account forever.' },

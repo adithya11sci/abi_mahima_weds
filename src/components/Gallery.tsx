@@ -59,8 +59,8 @@ function Lightbox({
     >
       <AnimatePresence initial={false} custom={dir} mode="popLayout">
         <motion.img referrerPolicy="no-referrer"
-          key={photo.src}
-          src={photo.src}
+          key={photo.full ?? photo.src}
+          src={photo.full ?? photo.src}
           alt={photo.alt}
           custom={dir}
           className="max-h-[85svh] max-w-[92vw] cursor-grab touch-pan-y select-none rounded-xl object-contain shadow-2xl active:cursor-grabbing"

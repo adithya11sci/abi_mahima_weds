@@ -1,24 +1,29 @@
-import { defineConfig, loadEnv, type Plugin } from 'vite';
+import { defineConfig, loadEnv, type HtmlTagDescriptor, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
 
+/** Link-preview photo (WhatsApp, Instagram, etc.): the couple portrait CDJ00080 from Google Drive. */
+const PREVIEW_IMAGE = 'https://lh3.googleusercontent.com/d/1u-s_AM5b6RNDrNiyX3oyKB_yyocaWNit=w1200';
+
 /**
- * Social crawlers need absolute URLs. When VITE_SITE_URL is set (e.g. https://mahimaa-weds-abimanyu.vercel.app)
- * we inject og:url, og:image and canonical. Without it, nothing is injected rather than shipping a broken URL.
+ * Social crawlers need absolute URLs. The preview image is always injected; og:url and canonical
+ * are added only when VITE_SITE_URL is set (e.g. https://abi-mahima-weds.vercel.app).
  */
 function socialMeta(siteUrl: string | undefined): Plugin {
   return {
     name: 'social-meta',
     transformIndexHtml() {
-      if (!siteUrl) return [];
-      const base = siteUrl.replace(/\/$/, '');
-      return [
-        { tag: 'link', attrs: { rel: 'canonical', href: `${base}/` }, injectTo: 'head' },
-        { tag: 'meta', attrs: { property: 'og:url', content: `${base}/` }, injectTo: 'head' },
-        { tag: 'meta', attrs: { property: 'og:image', content: `${base}/og-image.png` }, injectTo: 'head' },
-        { tag: 'meta', attrs: { property: 'og:image:width', content: '1200' }, injectTo: 'head' },
-        { tag: 'meta', attrs: { property: 'og:image:height', content: '630' }, injectTo: 'head' },
-        { tag: 'meta', attrs: { name: 'twitter:image', content: `${base}/og-image.png` }, injectTo: 'head' },
+      const tags: HtmlTagDescriptor[] = [
+        { tag: 'meta', attrs: { property: 'og:image', content: PREVIEW_IMAGE }, injectTo: 'head' },
+        { tag: 'meta', attrs: { name: 'twitter:image', content: PREVIEW_IMAGE }, injectTo: 'head' },
       ];
+      if (siteUrl) {
+        const base = siteUrl.replace(/\/$/, '');
+        tags.push(
+          { tag: 'link', attrs: { rel: 'canonical', href: `${base}/` }, injectTo: 'head' },
+          { tag: 'meta', attrs: { property: 'og:url', content: `${base}/` }, injectTo: 'head' },
+        );
+      }
+      return tags;
     },
   };
 }

@@ -122,7 +122,15 @@ export function Hero({ entered }: { entered: boolean }) {
               />
             </>
           )}
-          <div className="absolute left-1/2 top-1/2 z-10 -translate-x-1/2 -translate-y-1/2" aria-hidden="true">
+          {/* Over a single couple photo the seal sits on the arch's base so it never covers faces. */}
+          <div
+            className={
+              wedding.heroPhoto
+                ? 'absolute -bottom-7 left-1/2 z-10 -translate-x-1/2'
+                : 'absolute left-1/2 top-1/2 z-10 -translate-x-1/2 -translate-y-1/2'
+            }
+            aria-hidden="true"
+          >
             <motion.div
               className="flex h-14 w-14 items-center justify-center rounded-full border border-gold-300 bg-ivory-50 font-script text-2xl sm:h-20 sm:w-20 sm:text-3xl text-wine-700 shadow-glow"
               animate={reduce ? undefined : { rotate: [0, 6, -6, 0] }}

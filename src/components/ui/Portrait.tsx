@@ -47,7 +47,7 @@ export function Portrait({ src, alt, initial, className, parallax = 60, priority
             decoding="async"
             onError={() => setFailed(true)}
             style={{ y, scale: 1.18 }}
-            className="h-full w-full object-cover transition-[filter] duration-700 group-hover:saturate-[1.15]"
+            className="h-full w-full object-cover object-[50%_22%] transition-[filter] duration-700 group-hover:saturate-[1.15]"
           />
         ) : (
           <motion.div
