@@ -244,13 +244,6 @@ export const wedding = {
    */
   funnyPhotos: [
     {
-      src: '/photos/candid-05.jpg',
-      alt: 'Mahimaa and Abimanyu smiling on stage under the Mahi & Abi rings banner',
-      caption: 'Officially engaged.\nOfficially smiling till the cheeks hurt. 😁',
-      sticker: '💍',
-      position: '50% 40%',
-    },
-    {
       src: '/photos/candid-07.jpg',
       alt: 'Abimanyu giving Mahimaa a forehead kiss',
       caption: 'Him: *forehead kiss*\nHer: *pretending to be shy*',
@@ -301,13 +294,6 @@ export const wedding = {
       caption: 'Walking into their biggest meeting yet: Marriage, 2027.',
       sticker: '💼',
       position: '50% 75%',
-    },
-    {
-      src: '/photos/candid-01.jpg',
-      alt: 'Mahimaa and Abimanyu on stage with a little girl beside them',
-      caption: 'The little one stole the show. The couple were just the supporting cast.',
-      sticker: '👑',
-      position: '50% 60%',
     },
   ] as FunnyPhoto[],
 
