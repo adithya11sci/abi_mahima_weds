@@ -299,28 +299,14 @@ export function Gift() {
 
                   <div className="flex justify-center">
                     {gift.qrImage ? (
-                      <motion.figure
-                        className="relative w-full max-w-[300px] rounded-[1.75rem] bg-ivory-50 p-5 text-center shadow-glow"
+                      <motion.img
+                        src={gift.qrImage}
+                        alt="UPI QR code — scan with any UPI app to send your blessings"
+                        className="w-full max-w-[260px] rounded-xl bg-white shadow-glow"
                         initial={{ rotate: -6, opacity: 0 }}
                         animate={{ rotate: 0, opacity: 1 }}
                         transition={{ type: 'spring', stiffness: 120, damping: 14, delay: 0.4 }}
-                      >
-                        <img
-                          referrerPolicy="no-referrer"
-                          src={gift.qrImage}
-                          alt={`UPI QR code for ${gift.payeeName ?? 'the family'}${gift.upiId ? ` (${gift.upiId})` : ''}`}
-                          className="mx-auto w-full rounded-xl object-contain"
-                        />
-                        <figcaption className="mt-2 text-[0.7rem] font-semibold text-wine-900/60">GPay · PhonePe · Paytm · BHIM</figcaption>
-                        <p className="mt-1 font-hand text-lg leading-snug text-wine-700">
-                          Side effects of scanning: instant good karma &amp; a happy couple. ✨
-                        </p>
-                        <span className="absolute -right-3 -top-4 rotate-12 sm:-right-5" aria-hidden="true">
-                          <span className="block animate-bob rounded-full border-2 border-white bg-wine-600 px-3 py-1.5 font-hand text-base leading-none text-gold-100 shadow-lg">
-                            Shagun HQ 🏦
-                          </span>
-                        </span>
-                      </motion.figure>
+                      />
                     ) : (
                       <motion.div
                         className="flex w-full max-w-[300px] items-center gap-3 rounded-2xl border border-gold-300/30 bg-black/10 p-4 text-left sm:block sm:rounded-[1.75rem] sm:p-8 sm:text-center"
