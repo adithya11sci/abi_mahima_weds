@@ -52,6 +52,8 @@ export interface FunnyPhoto {
   alt: string;
   caption: string;
   sticker: string;
+  /** Optional CSS object-position to keep faces in frame, e.g. '50% 70%'. Default '50% 25%'. */
+  position?: string;
 }
 
 export interface Poll {
@@ -242,34 +244,77 @@ export const wedding = {
    */
   funnyPhotos: [
     {
-      src: drive(PHOTOS.CDJ00105, 900),
-      alt: 'Mahimaa and Abimanyu laughing together',
-      caption: 'Him: “I’ll plan the honeymoon.”\nHer: *already has a 47-slide PowerPoint.*',
-      sticker: '😂',
-    },
-    {
-      src: drive(PHOTOS.CDJ00095, 900),
-      alt: 'Abimanyu smiling at Mahimaa',
-      caption: 'When she says “do whatever you want”… and he knows it’s a trap.',
-      sticker: '🪤',
-    },
-    {
-      src: drive(PHOTOS.CDJ00110, 900),
-      alt: 'The couple showing their engagement rings',
-      caption: 'Proof of purchase. No returns. No exchanges. Lifetime warranty.',
+      src: '/photos/candid-05.jpg',
+      alt: 'Mahimaa and Abimanyu smiling on stage under the Mahi & Abi rings banner',
+      caption: 'Officially engaged.\nOfficially smiling till the cheeks hurt. 😁',
       sticker: '💍',
+      position: '50% 40%',
     },
     {
-      src: drive(PHOTOS.CDJ00065, 900),
-      alt: 'Abimanyu grinning in a cream kurta',
-      caption: 'The groom practising his “I’m totally not nervous” face.',
-      sticker: '😅',
+      src: '/photos/candid-07.jpg',
+      alt: 'Abimanyu giving Mahimaa a forehead kiss',
+      caption: 'Him: *forehead kiss*\nHer: *pretending to be shy*',
+      sticker: '🙈',
+      position: '50% 72%',
     },
     {
-      src: drive(PHOTOS.CDJ00020, 900),
-      alt: 'Mahimaa adjusting her earrings and smiling',
-      caption: 'The bride when the groom says he’s “just 5 minutes away.”',
-      sticker: '⏰',
+      src: '/photos/candid-09.jpg',
+      alt: 'Mahimaa and Abimanyu smiling at a restaurant table',
+      caption: 'The secret behind this relationship? Food dates. Many, many food dates.',
+      sticker: '🍕',
+      position: '50% 30%',
+    },
+    {
+      src: '/photos/candid-03.jpg',
+      alt: 'Abimanyu and Mahimaa in a selfie with a heart filter',
+      caption: 'Snapchat filters: a founding member of this relationship.',
+      sticker: '🖤',
+    },
+    {
+      src: '/photos/candid-10.jpg',
+      alt: 'Mahimaa and Abimanyu posing together at night',
+      caption: 'Him: “Just one photo.”\n47 photos later… still not the one.',
+      sticker: '📸',
+    },
+    {
+      src: '/photos/candid-02.jpg',
+      alt: 'Abimanyu looking at Mahimaa in her silk saree',
+      caption: 'Him looking at her like she’s the last piece of chicken 65.',
+      sticker: '😍',
+      position: '50% 20%',
+    },
+    {
+      src: '/photos/candid-06.jpg',
+      alt: 'Mahimaa and Abimanyu sitting together outdoors in casual clothes',
+      caption: 'Before wedding planning began. Look how relaxed they were.',
+      sticker: '😌',
+    },
+    {
+      src: '/photos/candid-08.jpg',
+      alt: 'Mahimaa and Abimanyu in a selfie wearing ID lanyards',
+      caption: 'ID cards on. Love mode on.\nHR has not been informed.',
+      sticker: '🪪',
+    },
+    {
+      src: '/photos/candid-11.jpg',
+      alt: 'Abimanyu and Mahimaa standing on a garden walkway',
+      caption: 'Walking into their biggest meeting yet: Marriage, 2027.',
+      sticker: '💼',
+      position: '50% 75%',
+    },
+    {
+      src: '/photos/candid-04.jpg',
+      alt: 'Abimanyu and Mahimaa standing side by side in a corridor',
+      caption: 'Standing like they’ve just been called to the principal’s office.',
+      sticker: '🏫',
+      position: '50% 35%',
+    },
+    {
+      src: '/photos/candid-01.jpg',
+      alt: 'Mahimaa and Abimanyu on stage with a little girl beside them',
+      caption: 'The little one stole the show. The couple were just the supporting cast.',
+      sticker: '👑',
+      position: '50% 60%',
     },
   ] as FunnyPhoto[],
 

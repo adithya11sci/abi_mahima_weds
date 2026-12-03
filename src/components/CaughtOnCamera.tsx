@@ -4,7 +4,7 @@ import { wedding, type FunnyPhoto } from '../config/wedding';
 import { LoveTap } from './ui/LoveTap';
 import { SectionHeading } from './ui/SectionHeading';
 
-const TILTS = [-4, 3, -2, 4, -3];
+const TILTS = [-4, 3, -2, 4, -3, 2];
 const TAPE = ['bg-blush-300/70', 'bg-gold-300/70', 'bg-forest-500/40', 'bg-wine-300/60', 'bg-gold-200/80'];
 
 function Polaroid({ photo, index }: { photo: FunnyPhoto; index: number }) {
@@ -37,7 +37,8 @@ function Polaroid({ photo, index }: { photo: FunnyPhoto; index: number }) {
           loading="lazy"
           decoding="async"
           onError={() => setFailed(true)}
-          className="h-full w-full object-cover object-[50%_25%]"
+          style={{ objectPosition: photo.position ?? "50% 25%" }}
+          className="h-full w-full object-cover"
         />
         <span
           className="absolute -bottom-1 -right-1 flex h-14 w-14 rotate-12 items-center justify-center rounded-full border-4 border-white bg-gold-200 text-3xl shadow-md"
@@ -64,7 +65,7 @@ export function CaughtOnCamera() {
           id="caught-title"
           eyebrow="Unofficial behind the scenes"
           title={<>Caught on Camera <span aria-hidden="true">📸</span></>}
-          subtitle="The photographer captured the love. We added the subtitles."
+          subtitle="Real photos. Fake subtitles. 100% genuine drama."
         />
       </div>
 
