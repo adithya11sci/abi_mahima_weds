@@ -1,5 +1,5 @@
-import { motion, useScroll, useTransform, useReducedMotion } from 'framer-motion';
-import { useRef, useState } from 'react';
+import { motion, useInView, useScroll, useTransform, useReducedMotion } from 'framer-motion';
+import { useEffect, useRef, useState } from 'react';
 import { cn } from '../../lib/utils';
 
 interface Props {
@@ -26,6 +26,33 @@ export function Portrait({ src, alt, initial, className, parallax = 60, priority
 
   const showPhoto = src && !failed;
 
+  // Clip-path reveal. IntersectionObserver can miss fully clipped elements on some mobile
+  // browsers, so we also check the position on scroll/resize — the photo must always appear.
+  const seen = useInView(ref, { once: true, amount: 0.1 });
+  const [revealed, setRevealed] = useState(false);
+  useEffect(() => {
+    if (revealed) return;
+    if (seen) {
+      setRevealed(true);
+      return;
+    }
+    const check = () => {
+      const el = ref.current;
+      if (!el) return;
+      const r = el.getBoundingClientRect();
+      if (r.top < window.innerHeight * 0.95 && r.bottom > 0) setRevealed(true);
+    };
+    check();
+    window.addEventListener('scroll', check, { passive: true });
+    window.addEventListener('resize', check);
+    const t = window.setTimeout(check, 400);
+    return () => {
+      window.removeEventListener('scroll', check);
+      window.removeEventListener('resize', check);
+      window.clearTimeout(t);
+    };
+  }, [seen, revealed]);
+
   return (
     <motion.div
       ref={ref}
@@ -34,8 +61,7 @@ export function Portrait({ src, alt, initial, className, parallax = 60, priority
         className,
       )}
       initial={{ clipPath: 'inset(100% 0% 0% 0% round 999px 999px 0 0)' }}
-      whileInView={{ clipPath: 'inset(0% 0% 0% 0% round 999px 999px 0 0)' }}
-      viewport={{ once: true, margin: '-60px' }}
+      animate={{ clipPath: revealed ? 'inset(0% 0% 0% 0% round 999px 999px 0 0)' : 'inset(100% 0% 0% 0% round 999px 999px 0 0)' }}
       transition={{ duration: 1.4, ease: [0.76, 0, 0.24, 1] }}
     >
       <div className="relative h-full w-full overflow-hidden rounded-t-full border border-gold-300/40">

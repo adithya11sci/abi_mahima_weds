@@ -33,6 +33,7 @@ function Person({
           initial={initial}
           className="mx-auto aspect-[3/4] w-full max-w-[360px] p-1 transition-transform duration-700 hover:-translate-y-2 sm:p-2"
           parallax={30}
+          priority
         />
       </LoveTap>
       <div className="mx-auto mt-4 max-w-[360px] text-center sm:mt-8">
