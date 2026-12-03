@@ -80,5 +80,5 @@ Guests can only *insert* RSVPs. Only accounts listed as admins can read them, wh
 - **Countdown:** flip-style digits. At zero it shows "THE CELEBRATION HAS BEGUN! 🎉".
 - **Caught on Camera:** 8 tilted polaroids of the couple's own candid photos (in `public/photos/candid-*.jpg`) with handwritten joke captions. Swipe through them on phones.
 - **The Great Wedding Poll:** six funny polls with live results, a progress bar, and a "Certified Wedding Gossip Expert" badge for answering all of them.
-- **Gift box:** UPI gift section. **Closing section:** share button with native share and copy-link fallback.
+- **Gift box:** a wrapped surprise box that wobbles until tapped, then shakes, pops its lid and bursts confetti to reveal the ₹400 shagun and UPI details. **Closing section:** share button with native share and copy-link fallback.
 - **Accessibility:** respects `prefers-reduced-motion`, uses semantic landmarks and labelled controls, and has 44 px touch targets.
