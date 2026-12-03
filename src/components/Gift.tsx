@@ -1,6 +1,6 @@
 import { AnimatePresence, motion } from 'framer-motion';
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { Check, Copy, Gift as GiftIcon, Smartphone, Wallet } from 'lucide-react';
+import { Check, Copy, Gift as GiftIcon, Pencil, Smartphone, Wallet } from 'lucide-react';
 import { wedding } from '../config/wedding';
 import { useCopy } from '../hooks/useCopy';
 import { SectionHeading } from './ui/SectionHeading';
@@ -17,14 +17,12 @@ type Phase = 'closed' | 'shaking' | 'opening' | 'open';
  * a VPA from a phone number. The guest's UPI app shows the payee before paying,
  * and we never show a "payment successful" state (we can't know that).
  */
-function upiLink(upiId: string) {
-  const params = new URLSearchParams({
-    pa: upiId,
-    am: gift.amount.toFixed(2),
-    cu: 'INR',
-    tn: `Wedding gift for ${wedding.bride.shortName} & ${wedding.groom.shortName}`,
-  });
+function upiLink(upiId: string, amount: number) {
+  const params = new URLSearchParams({ pa: upiId });
   if (gift.payeeName) params.set('pn', gift.payeeName);
+  if (amount > 0) params.set('am', amount.toFixed(2));
+  params.set('cu', 'INR');
+  params.set('tn', `Wedding gift for ${wedding.bride.shortName} & ${wedding.groom.shortName}`);
   return `upi://pay?${params.toString()}`;
 }
 
@@ -141,6 +139,8 @@ function GiftBox({ phase, onOpen }: { phase: Phase; onOpen: () => void }) {
 
 export function Gift() {
   const [phase, setPhase] = useState<Phase>('closed');
+  const [amountText, setAmountText] = useState(String(gift.amount));
+  const amount = Number.parseInt(amountText, 10) || 0;
   const timers = useRef<number[]>([]);
   useEffect(() => () => timers.current.forEach((t) => window.clearTimeout(t)), []);
 
@@ -210,19 +210,30 @@ export function Gift() {
 
                 <div className="grid items-center gap-8 rounded-[1.75rem] border border-gold-300/30 bg-white/[0.04] p-5 backdrop-blur sm:gap-10 sm:p-10 md:grid-cols-2">
                   <div className="text-center md:text-left">
-                    <p className="eyebrow text-gold-300">You’ve unlocked the suggested shagun</p>
-                    <motion.p
-                      className="text-gold-foil mt-2 font-display text-[4.2rem] font-semibold leading-none sm:text-8xl"
-                      initial={{ scale: 0.4, opacity: 0, rotate: -8 }}
-                      animate={{ scale: 1, opacity: 1, rotate: 0 }}
-                      transition={{ type: 'spring', stiffness: 160, damping: 10, delay: 0.35 }}
-                    >
-                      ₹{inr.format(gift.amount)}
-                    </motion.p>
-                    <p className="mt-4 text-sm leading-relaxed text-ivory-200/80 sm:mt-6 sm:text-base">
+                    <p className="eyebrow text-gold-300">You’ve unlocked the blessing box</p>
+                    <p className="mt-3 text-sm leading-relaxed text-ivory-200/80 sm:mt-4 sm:text-base">
                       Your presence is the biggest gift. But if you’re feeling extra generous, we’ve made it easy!{' '}
                       <span aria-hidden="true">😎</span>
                     </p>
+
+                    <label className="mt-5 block text-left sm:mt-6">
+                      <span className="flex items-center gap-2 text-[0.65rem] font-bold uppercase tracking-[0.2em] text-gold-300">
+                        <Pencil className="h-3.5 w-3.5" aria-hidden="true" /> Amount · edit as you like
+                      </span>
+                      <span className="mt-2 flex items-center rounded-2xl border border-gold-300/40 bg-black/20 px-4 transition-colors focus-within:border-gold-200 focus-within:bg-black/30">
+                        <span className="font-display text-3xl text-gold-200" aria-hidden="true">₹</span>
+                        <input
+                          type="text"
+                          inputMode="numeric"
+                          autoComplete="off"
+                          value={amountText}
+                          onChange={(e) => setAmountText(e.target.value.replace(/\D/g, '').slice(0, 7))}
+                          aria-label="Gift amount in rupees"
+                          className="w-full bg-transparent py-3 pl-2 font-display text-3xl text-ivory-100 outline-none placeholder:text-ivory-200/30"
+                          placeholder={String(gift.amount)}
+                        />
+                      </span>
+                    </label>
 
                     <div className="mt-4 rounded-2xl border border-gold-300/25 bg-black/10 p-3 text-left sm:mt-6 sm:p-4">
                       <p className="flex items-center gap-2 text-[0.65rem] font-bold uppercase tracking-[0.2em] text-gold-300">
@@ -243,8 +254,8 @@ export function Gift() {
 
                     <div className="mt-4 grid grid-cols-2 gap-2 sm:mt-6 sm:flex sm:flex-wrap sm:gap-3">
                       {gift.upiId && (
-                        <a href={upiLink(gift.upiId)} className="btn-gold col-span-2 w-full sm:w-auto md:hidden">
-                          <GiftIcon className="h-4 w-4" aria-hidden="true" /> Pay ₹{gift.amount} via UPI
+                        <a href={upiLink(gift.upiId, amount)} className="btn-gold col-span-2 w-full sm:w-auto md:hidden">
+                          <GiftIcon className="h-4 w-4" aria-hidden="true" /> {amount > 0 ? `Pay ₹${inr.format(amount)} via UPI` : 'Pay via UPI'}
                         </a>
                       )}
                       {gift.upiId && <CopyButton value={gift.upiId} label="Copy UPI ID" />}
@@ -269,13 +280,10 @@ export function Gift() {
                         <img
                           referrerPolicy="no-referrer"
                           src={gift.qrImage}
-                          alt={`UPI QR code to send a wedding gift of ₹${gift.amount}`}
-                          className="mx-auto aspect-square w-full rounded-xl object-contain"
+                          alt={`UPI QR code for ${gift.payeeName ?? 'the family'}${gift.upiId ? ` (${gift.upiId})` : ''}`}
+                          className="mx-auto w-full rounded-xl object-contain"
                         />
-                        <figcaption className="mt-3 text-xs font-bold uppercase tracking-[0.2em] text-wine-700">
-                          Scan with any UPI app
-                        </figcaption>
-                        <p className="mt-1 text-[0.7rem] text-wine-900/60">GPay · PhonePe · Paytm · BHIM</p>
+                        <figcaption className="mt-2 text-[0.7rem] font-semibold text-wine-900/60">GPay · PhonePe · Paytm · BHIM</figcaption>
                       </motion.figure>
                     ) : (
                       <motion.div
@@ -288,7 +296,7 @@ export function Gift() {
                         <div>
                           <p className="font-display text-lg italic text-ivory-100 sm:mt-4 sm:text-2xl">Open any UPI app</p>
                           <p className="mt-1 text-[0.78rem] leading-relaxed text-ivory-200/70 sm:mt-2 sm:text-sm">
-                            Choose “Pay to phone number”, enter the number shown, and send ₹{gift.amount} with your blessings.
+                            Choose “Pay to phone number”, enter the number shown, and send your blessings.
                           </p>
                         </div>
                       </motion.div>

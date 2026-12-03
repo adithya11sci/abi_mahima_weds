@@ -43,7 +43,7 @@ Or put images in `public/photos/` and reference them as `/photos/name.jpg`. Keep
 
 Check that the map pins land on the right buildings. If one doesn't, change that venue's `mapsQuery`, or replace it with the place name exactly as Google Maps shows it.
 
-## UPI gift (₹400): read before deploying
+## UPI gift: read before deploying
 - The site **never** works out a UPI ID or QR from the phone number. Add the family's own QR image and verified UPI ID.
 - The "Pay via UPI" button is a standard `upi://pay` link. It only shows on phones, because desktops can't open UPI apps.
 - The site never shows "payment successful", because it has no way of knowing whether a payment happened.
@@ -80,5 +80,5 @@ Guests can only *insert* RSVPs. Only accounts listed as admins can read them, wh
 - **Countdown:** flip-style digits. At zero it shows "THE CELEBRATION HAS BEGUN! 🎉".
 - **Caught on Camera:** 8 tilted polaroids of the couple's own candid photos (in `public/photos/candid-*.jpg`) with handwritten joke captions. Swipe through them on phones.
 - **The Great Wedding Poll:** six funny polls with live results, a progress bar, and a "Certified Wedding Gossip Expert" badge for answering all of them.
-- **Gift box:** a wrapped surprise box that wobbles until tapped, then shakes, pops its lid and bursts confetti to reveal the ₹400 shagun and UPI details. **Closing section:** share button with native share and copy-link fallback.
+- **Gift box:** a wrapped surprise box that wobbles until tapped, then shakes, pops its lid and bursts confetti to reveal the family UPI QR, UPI ID, mobile number and an editable amount (default ₹500). **Closing section:** share button with native share and copy-link fallback.
 - **Accessibility:** respects `prefers-reduced-motion`, uses semantic landmarks and labelled controls, and has 44 px touch targets.

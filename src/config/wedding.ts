@@ -226,15 +226,16 @@ export const wedding = {
   ],
 
   gift: {
-    amount: 400,
+    /** Default amount pre-filled in the editable amount box (guests can change it). */
+    amount: 500,
     /** Payment mobile number supplied by the family. */
-    mobile: '8122810462',
-    /** Verified UPI ID (VPA) from the family, e.g. 'name@okhdfcbank'. Do NOT guess it. */
-    upiId: null as string | null,
+    mobile: '7373317373',
+    /** Verified UPI ID (VPA) from the family's own QR. Do NOT guess it. */
+    upiId: 'mahibala2001@okhdfcbank' as string | null,
     /** Payee name exactly as registered on the UPI account (used in the UPI link). */
-    payeeName: null as string | null,
-    /** Path to the family's real UPI QR image, e.g. '/payments/upi-qr.png'. */
-    qrImage: null as string | null,
+    payeeName: 'Mahima Mani Bala' as string | null,
+    /** The family's real UPI QR image (Google Pay). */
+    qrImage: '/payments/upi-qr.png' as string | null,
   },
 
   /**
