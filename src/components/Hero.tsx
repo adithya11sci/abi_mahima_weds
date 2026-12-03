@@ -18,7 +18,8 @@ const FLOATERS = [
   { emoji: '🪔', className: 'left-1/2 -top-4 text-lg sm:text-2xl', delay: -1.1 },
 ];
 
-export function Hero() {
+/** `play` turns on the entrance animations (held back while the curtains are closed). */
+export function Hero({ play = true }: { play?: boolean }) {
   const ref = useRef<HTMLElement>(null);
   const reduce = useReducedMotion();
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] });
@@ -27,8 +28,8 @@ export function Hero() {
 
   const rise = (i: number) => ({
     initial: { opacity: 0, y: 30 },
-    animate: { opacity: 1, y: 0 },
-    transition: { delay: 0.15 + i * 0.12, duration: 0.9, ease },
+    animate: play ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 },
+    transition: { delay: 0.35 + i * 0.12, duration: 0.9, ease },
   });
 
   return (
@@ -49,8 +50,8 @@ export function Hero() {
         <motion.div
           className="relative mx-auto h-[300px] w-[240px] sm:h-[480px] sm:w-[380px] lg:order-2"
           initial={{ opacity: 0, scale: 0.9, rotate: -2 }}
-          animate={{ opacity: 1, scale: 1, rotate: 0 }}
-          transition={{ duration: 1.2, ease }}
+          animate={play ? { opacity: 1, scale: 1, rotate: 0 } : { opacity: 0, scale: 0.9, rotate: -2 }}
+          transition={{ duration: 1.2, ease, delay: 0.2 }}
         >
           <LoveTap className="h-full">
             {wedding.heroPhoto ? (
@@ -141,8 +142,8 @@ export function Hero() {
         href="#couple"
         className="absolute bottom-3 left-1/2 z-10 flex -translate-x-1/2 flex-col items-center text-[0.55rem] font-bold uppercase tracking-[0.25em] text-wine-700/60 sm:bottom-6 sm:text-[0.65rem]"
         initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 1.4 }}
+        animate={{ opacity: play ? 1 : 0 }}
+        transition={{ delay: 1.6 }}
       >
         Scroll
         <motion.span animate={reduce ? undefined : { y: [0, 5, 0] }} transition={{ repeat: Infinity, duration: 1.6 }}>

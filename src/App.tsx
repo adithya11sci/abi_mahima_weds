@@ -1,6 +1,7 @@
 import { MotionConfig } from 'framer-motion';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { wedding } from './config/wedding';
+import { Gate } from './components/Gate';
 import { Hero } from './components/Hero';
 import { Couple } from './components/Couple';
 import { Announcements } from './components/Announcements';
@@ -53,10 +54,21 @@ function Invitation() {
 
   useEffect(() => () => audioRef.current?.pause(), []);
 
+  // Curtains: 'closed' → 'opening' (page animates in behind) → 'gone'.
+  const [curtain, setCurtain] = useState<'closed' | 'opening' | 'gone'>('closed');
+
+  useEffect(() => {
+    document.body.classList.toggle('locked', curtain !== 'gone');
+    return () => document.body.classList.remove('locked');
+  }, [curtain]);
+
   return (
     <>
+      {curtain !== 'gone' && (
+        <Gate onOpen={() => setCurtain('opening')} onRevealed={() => setCurtain('gone')} />
+      )}
       <main>
-        <Hero />
+        <Hero play={curtain !== 'closed'} />
         <Couple />
         <CaughtOnCamera />
         <Announcements />
