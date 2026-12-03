@@ -328,7 +328,7 @@ export const wedding = {
       options: [
         { id: 'bride', label: 'Mahimaa', reaction: 'Happy tears allowed. Tissues are the groom’s responsibility.' },
         { id: 'groom', label: 'Abimanyu', reaction: 'Real men cry at the muhurtham. It’s science.' },
-        { id: 'mothers', label: 'The mothers', reaction: 'Correct. They started crying at the engagement.' },
+        { id: 'photographer', label: 'The photographer', reaction: 'After the 300th “one more pose, please”, anyone would.' },
         { id: 'me', label: 'Me, obviously', reaction: 'Bring waterproof makeup. And a hanky.' },
       ],
     },
@@ -352,7 +352,7 @@ export const wedding = {
       options: [
         { id: 'bride', label: 'Mahimaa', reaction: 'Correct. It was in the official announcement.' },
         { id: 'groom', label: 'Abimanyu', reaction: 'Bless your optimistic heart. 🫶' },
-        { id: 'mom', label: 'Whoever’s mother is visiting', reaction: 'The real power move.' },
+        { id: 'netflix', label: 'Netflix autoplay', reaction: '“Are you still watching?” Yes. Always. Together.' },
         { id: 'sofa', label: 'Nobody. It’s lost in the sofa.', reaction: 'Married life, explained in one sentence.' },
       ],
     },

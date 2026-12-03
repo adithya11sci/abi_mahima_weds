@@ -1,5 +1,4 @@
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { useState } from 'react';
+import { motion } from 'framer-motion';
 import { Megaphone } from 'lucide-react';
 import { wedding } from '../config/wedding';
 import { SectionHeading } from './ui/SectionHeading';
@@ -20,83 +19,6 @@ function Ticker() {
           </span>
         ))}
       </div>
-    </div>
-  );
-}
-
-const READY_RESPONSES: Record<'yes' | 'born', { text: string; emojis: string[] }> = {
-  yes: {
-    text: 'Correct answer! Your plate of biryani has been mentally reserved. 🍛',
-    emojis: ['🎉', '🍛', '✨', '💃', '🥳'],
-  },
-  born: {
-    text: 'We sensed it. Stretch those legs — the dance floor has been warned. 🕺',
-    emojis: ['🕺', '🔥', '💃', '🎶', '⚡'],
-  },
-};
-
-function Burst({ emojis, id }: { emojis: string[]; id: number }) {
-  const reduce = useReducedMotion();
-  if (reduce) return null;
-  return (
-    <div className="pointer-events-none absolute inset-0 flex items-center justify-center" aria-hidden="true">
-      {Array.from({ length: 22 }).map((_, i) => {
-        const angle = (i / 22) * Math.PI * 2;
-        const dist = 120 + Math.random() * 120;
-        return (
-          <motion.span
-            key={`${id}-${i}`}
-            className="absolute text-2xl"
-            initial={{ x: 0, y: 0, opacity: 1, scale: 0.4 }}
-            animate={{ x: Math.cos(angle) * dist, y: Math.sin(angle) * dist - 40, opacity: 0, scale: 1.2, rotate: Math.random() * 360 }}
-            transition={{ duration: 1.4, ease: 'easeOut' }}
-          >
-            {emojis[i % emojis.length]}
-          </motion.span>
-        );
-      })}
-    </div>
-  );
-}
-
-function ReadyCheck() {
-  const [answer, setAnswer] = useState<'yes' | 'born' | null>(null);
-  const [burstId, setBurstId] = useState(0);
-
-  const pick = (a: 'yes' | 'born') => {
-    setAnswer(a);
-    setBurstId((n) => n + 1);
-  };
-
-  return (
-    <div className="card-luxe relative overflow-hidden p-5 text-center sm:p-10">
-      <p className="eyebrow">Vibe check</p>
-      <h3 className="mt-3 font-display text-[1.75rem] font-semibold leading-tight text-wine-800 sm:text-4xl">Are you ready to celebrate?</h3>
-      <div className="relative z-10 mt-5 grid grid-cols-2 gap-2 sm:mt-8 sm:flex sm:justify-center sm:gap-3">
-        <motion.button type="button" className="btn-gold !px-3 !text-[0.62rem] sm:!px-6 sm:!text-xs" onClick={() => pick('yes')} whileHover={{ rotate: -2, scale: 1.04 }} whileTap={{ scale: 0.95 }}>
-          Obviously YES!
-        </motion.button>
-        <motion.button type="button" className="btn-wine !px-3 !text-[0.62rem] sm:!px-6 sm:!text-xs" onClick={() => pick('born')} whileHover={{ rotate: 2, scale: 1.04 }} whileTap={{ scale: 0.95 }}>
-          I was born ready!
-        </motion.button>
-      </div>
-      <div className="mt-5 min-h-[3rem] sm:mt-8" aria-live="polite">
-        <AnimatePresence mode="wait">
-          {answer && (
-            <motion.p
-              key={`${answer}-${burstId}`}
-              className="font-display text-base italic text-wine-700 sm:text-2xl"
-              initial={{ opacity: 0, y: 20, scale: 0.9 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: -10 }}
-              transition={{ type: 'spring', stiffness: 220, damping: 18 }}
-            >
-              {READY_RESPONSES[answer].text}
-            </motion.p>
-          )}
-        </AnimatePresence>
-      </div>
-      {answer && <Burst key={burstId} id={burstId} emojis={READY_RESPONSES[answer].emojis} />}
     </div>
   );
 }
@@ -147,10 +69,6 @@ export function Announcements() {
           >
             <p className="font-script text-2xl text-gold-500 sm:text-4xl">— Management</p>
           </motion.div>
-        </div>
-
-        <div className="mx-auto mt-10 max-w-2xl sm:mt-16">
-          <ReadyCheck />
         </div>
       </div>
     </section>
