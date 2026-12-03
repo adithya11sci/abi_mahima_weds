@@ -49,7 +49,7 @@ export function Gift() {
         />
 
         <motion.div
-          className="mx-auto grid max-w-4xl items-center gap-10 rounded-[2rem] border border-gold-300/30 bg-white/[0.04] p-6 backdrop-blur sm:p-10 md:grid-cols-2"
+          className="mx-auto grid max-w-4xl items-center gap-8 rounded-[1.75rem] border border-gold-300/30 bg-white/[0.04] p-5 backdrop-blur sm:gap-10 sm:p-10 md:grid-cols-2"
           initial={{ opacity: 0, y: 40 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-60px' }}
@@ -58,7 +58,7 @@ export function Gift() {
           <div className="text-center md:text-left">
             <p className="eyebrow text-gold-300">Suggested shagun</p>
             <motion.p
-              className="text-gold-foil mt-2 font-display text-7xl font-semibold leading-none sm:text-8xl"
+              className="text-gold-foil mt-2 font-display text-[4.2rem] font-semibold leading-none sm:text-8xl"
               initial={{ scale: 0.7, opacity: 0 }}
               whileInView={{ scale: 1, opacity: 1 }}
               viewport={{ once: true }}
@@ -75,7 +75,7 @@ export function Gift() {
               <p className="flex items-center gap-2 text-[0.65rem] font-bold uppercase tracking-[0.2em] text-gold-300">
                 <Smartphone className="h-4 w-4" aria-hidden="true" /> UPI mobile number
               </p>
-              <p className="mt-1 font-display text-3xl tracking-wider text-ivory-100">
+              <p className="mt-1 font-display text-[1.9rem] tracking-wider text-ivory-100 sm:text-3xl">
                 {gift.mobile.replace(/(\d{5})(\d{5})/, '$1 $2')}
               </p>
               {gift.upiId && (
@@ -113,7 +113,7 @@ export function Gift() {
                 viewport={{ once: true }}
                 transition={{ type: 'spring', stiffness: 120, damping: 14 }}
               >
-                <img
+                <img referrerPolicy="no-referrer" referrerPolicy="no-referrer"
                   src={gift.qrImage}
                   alt={`UPI QR code to send a wedding gift of ₹${gift.amount}`}
                   className="mx-auto aspect-square w-full rounded-xl object-contain"

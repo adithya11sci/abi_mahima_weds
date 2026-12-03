@@ -37,7 +37,7 @@
 
 @layer components {
   .section {
-    @apply relative px-4 py-24 sm:px-6 md:py-32;
+    @apply relative px-4 py-16 sm:px-6 sm:py-24 md:py-32;
   }
   .container-luxe {
     @apply mx-auto w-full max-w-6xl;

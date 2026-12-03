@@ -2,7 +2,6 @@ import { MotionConfig } from 'framer-motion';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { wedding } from './config/wedding';
 import { Gate } from './components/Gate';
-import { Nav } from './components/Nav';
 import { Hero } from './components/Hero';
 import { Couple } from './components/Couple';
 import { Announcements } from './components/Announcements';
@@ -74,7 +73,6 @@ function Invitation() {
           onRevealed={() => setStage('open')}
         />
       )}
-      {entered && <Nav />}
       <main aria-hidden={!entered}>
         <Hero entered={entered} />
         <Couple />

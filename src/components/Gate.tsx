@@ -61,14 +61,14 @@ export function Gate({ onEnter, onRevealed }: Props) {
             transition={{ duration: 0.5 }}
           >
             <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(207,169,106,.22),transparent_60%)]" />
-            <Sparkles count={34} />
-            <Petals count={14} />
+            <Sparkles count={24} />
+            <Petals count={10} />
 
-            <div className="relative z-10 flex h-full flex-col items-center justify-center overflow-y-auto px-5 py-16 text-center">
-              <Monogram className="w-24 text-[13px] sm:w-32 sm:text-base" />
+            <div className="relative z-10 flex h-full flex-col items-center overflow-y-auto overscroll-contain px-5 pb-[max(2.5rem,env(safe-area-inset-bottom))] pt-14 text-center sm:py-16 [&>*:first-child]:mt-auto [&>*:last-child]:mb-auto">
+              <Monogram className="w-20 shrink-0 text-[11px] sm:w-32 sm:text-base" />
 
               <motion.p
-                className="eyebrow mt-6 text-gold-300"
+                className="eyebrow mt-5 text-gold-300 sm:mt-6"
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.6, duration: 0.8, ease }}
@@ -76,7 +76,7 @@ export function Gate({ onEnter, onRevealed }: Props) {
                 You are cordially invited
               </motion.p>
 
-              <h1 id="gate-title" className="mt-5 max-w-3xl font-display text-[2.5rem] font-semibold leading-[1.02] text-ivory-100 sm:text-6xl md:text-7xl">
+              <h1 id="gate-title" className="mt-4 max-w-3xl font-display text-[2.25rem] font-semibold leading-[1.05] sm:mt-5 text-ivory-100 sm:text-6xl md:text-7xl">
                 {['Two Souls.', 'One Story.', 'Infinite Drama.'].map((line, i) => (
                   <motion.span
                     key={line}
@@ -91,7 +91,7 @@ export function Gate({ onEnter, onRevealed }: Props) {
               </h1>
 
               <motion.p
-                className="mt-6 max-w-md text-sm leading-relaxed text-ivory-200/80 sm:text-base"
+                className="mt-4 max-w-[19rem] text-sm leading-relaxed text-ivory-200/80 sm:mt-6 sm:max-w-md sm:text-base"
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 transition={{ delay: 1.7, duration: 1 }}
@@ -100,7 +100,7 @@ export function Gate({ onEnter, onRevealed }: Props) {
               </motion.p>
 
               <motion.div
-                className="mt-8 flex flex-wrap items-center justify-center gap-x-4 gap-y-1 font-script text-4xl text-gold-200 sm:text-5xl"
+                className="mt-6 flex flex-wrap items-center justify-center gap-x-3 gap-y-0 font-script text-[2.3rem] leading-tight text-gold-200 sm:mt-8 sm:gap-x-4 sm:text-5xl"
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 2, duration: 1, ease }}
@@ -112,13 +112,13 @@ export function Gate({ onEnter, onRevealed }: Props) {
                   className="inline-flex"
                   aria-label="loves"
                 >
-                  <Heart className="h-7 w-7 fill-blush-300 text-blush-300" />
+                  <Heart className="h-6 w-6 fill-blush-300 text-blush-300 sm:h-7 sm:w-7" />
                 </motion.span>
                 <span>{wedding.groom.shortName}</span>
               </motion.div>
 
               <motion.p
-                className="mt-3 text-xs font-semibold uppercase tracking-luxe text-ivory-200/80"
+                className="mt-2 text-[0.68rem] font-semibold uppercase tracking-[0.25em] text-ivory-200/80 sm:mt-3 sm:text-xs sm:tracking-luxe"
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 transition={{ delay: 2.2 }}
@@ -129,7 +129,7 @@ export function Gate({ onEnter, onRevealed }: Props) {
               <motion.button
                 type="button"
                 onClick={handleEnter}
-                className="btn-gold mt-10 px-8 py-4 text-[0.7rem] sm:text-xs"
+                className="btn-gold mt-8 w-full max-w-[19rem] shrink-0 px-6 py-4 text-[0.68rem] sm:mt-10 sm:w-auto sm:max-w-none sm:px-8 sm:text-xs"
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 2.5, duration: 0.8, ease }}

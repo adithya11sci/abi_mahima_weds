@@ -58,7 +58,7 @@ function Lightbox({
       onClick={onClose}
     >
       <AnimatePresence initial={false} custom={dir} mode="popLayout">
-        <motion.img
+        <motion.img referrerPolicy="no-referrer"
           key={photo.src}
           src={photo.src}
           alt={photo.alt}
@@ -169,7 +169,7 @@ export function Gallery() {
                   className="group relative block w-full overflow-hidden rounded-2xl border border-gold-300/40 bg-ivory-200"
                   aria-label={`Open photo: ${p.alt}`}
                 >
-                  <img
+                  <img referrerPolicy="no-referrer" referrerPolicy="no-referrer"
                     src={p.src}
                     alt={p.alt}
                     loading="lazy"

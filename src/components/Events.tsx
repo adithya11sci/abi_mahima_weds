@@ -38,9 +38,9 @@ export function Events() {
 
         <ol ref={listRef} className="relative mx-auto max-w-5xl">
           {/* Track + animated fill */}
-          <div className="absolute bottom-0 left-6 top-0 w-px bg-gold-300/25 md:left-[calc(50%-0.5px)]" aria-hidden="true" />
+          <div className="absolute bottom-0 left-5 top-0 w-px bg-gold-300/25 md:left-[calc(50%-0.5px)]" aria-hidden="true" />
           <motion.div
-            className="absolute bottom-0 left-6 top-0 w-px origin-top bg-gradient-to-b from-gold-200 via-gold-400 to-gold-200 md:left-[calc(50%-0.5px)]"
+            className="absolute bottom-0 left-5 top-0 w-px origin-top bg-gradient-to-b from-gold-200 via-gold-400 to-gold-200 md:left-[calc(50%-0.5px)]"
             style={{ scaleY: reduce ? 1 : progress }}
             aria-hidden="true"
           />
@@ -50,11 +50,11 @@ export function Events() {
             const { day, month } = formatDayMonth(ev.start);
             const right = i % 2 === 1;
             return (
-              <li key={ev.id} className="relative mb-14 pl-20 last:mb-0 md:grid md:grid-cols-2 md:gap-16 md:pl-0">
+              <li key={ev.id} className="relative mb-10 pl-14 last:mb-0 sm:mb-14 sm:pl-20 md:grid md:grid-cols-2 md:gap-16 md:pl-0">
                 {/* Node */}
-                <div className="absolute left-6 top-6 z-10 -translate-x-1/2 md:left-1/2" aria-hidden="true">
+                <div className="absolute left-5 top-5 z-10 -translate-x-1/2 sm:top-6 md:left-1/2" aria-hidden="true">
                   <motion.div
-                    className="flex h-12 w-12 items-center justify-center rounded-full border border-gold-300 bg-wine-800 text-gold-200 shadow-glow"
+                    className="flex h-10 w-10 items-center justify-center rounded-full border border-gold-300 bg-wine-800 sm:h-12 sm:w-12 text-gold-200 shadow-glow"
                     initial={{ scale: 0 }}
                     whileInView={{ scale: 1 }}
                     viewport={{ once: true, margin: '-80px' }}
@@ -69,23 +69,23 @@ export function Events() {
                     'overflow-hidden rounded-[1.75rem] border border-gold-300/40 bg-ivory-50 text-wine-900 shadow-luxe',
                     right ? 'md:col-start-2' : 'md:col-start-1 md:text-right',
                   )}
-                  initial={{ opacity: 0, x: reduce ? 0 : right ? 60 : -60 }}
+                  initial={{ opacity: 0, x: reduce ? 0 : right ? 40 : -40 }}
                   whileInView={{ opacity: 1, x: 0 }}
                   viewport={{ once: true, margin: '-80px' }}
                   transition={{ duration: 0.9, ease }}
                 >
                   {ev.photo && (
-                    <img src={ev.photo} alt={`${ev.title}`} loading="lazy" decoding="async" className="h-48 w-full object-cover" />
+                    <img referrerPolicy="no-referrer" src={ev.photo} alt={`${ev.title}`} loading="lazy" decoding="async" className="h-48 w-full object-cover" />
                   )}
-                  <div className="p-6 sm:p-8">
-                    <div className={cn('flex items-start gap-4', !right && 'md:flex-row-reverse')}>
+                  <div className="p-5 sm:p-8">
+                    <div className={cn('flex items-start gap-3 sm:gap-4', !right && 'md:flex-row-reverse')}>
                       <div className="flex shrink-0 flex-col items-center rounded-2xl bg-wine-700 px-3 py-2 text-gold-200">
                         <span className="font-display text-3xl font-semibold leading-none">{day}</span>
                         <span className="text-[0.6rem] font-bold tracking-[0.2em]">{month}</span>
                       </div>
                       <div>
                         {ev.note && <p className="eyebrow">{ev.note}</p>}
-                        <h3 className="font-display text-3xl font-semibold leading-tight text-wine-800">{ev.title}</h3>
+                        <h3 className="font-display text-[1.65rem] font-semibold leading-tight text-wine-800 sm:text-3xl">{ev.title}</h3>
                       </div>
                     </div>
 

@@ -67,6 +67,14 @@ const maduraiVenue: Venue = {
   mapsQuery: 'Indian Medical Association Hall, Panagal Road, Madurai 625020',
 };
 
+/**
+ * Use a photo straight from Google Drive by its file ID.
+ * The file (or its folder) must be shared as "Anyone with the link".
+ * Example: drive('1jq0P3CzaJ2VOczpDKxD0a6lOK34KcOoB')
+ * (the ID is the long part of https://drive.google.com/file/d/<ID>/view)
+ */
+export const drive = (id: string, width = 1600) => `https://lh3.googleusercontent.com/d/${id}=w${width}`;
+
 export const wedding = {
   site: {
     title: 'Mahimaa & Abimanyu · 1 February 2027',
@@ -187,8 +195,8 @@ export const wedding = {
 
   /** Venues listed in the "Don't Get Lost" section (first = default tab). */
   locations: [
-    { label: 'Chennai · Wedding & Reception', venue: chennaiVenue },
-    { label: 'Madurai · Reception', venue: maduraiVenue },
+    { label: 'Chennai · Wedding & Reception', short: 'Chennai', venue: chennaiVenue },
+    { label: 'Madurai · Reception', short: 'Madurai', venue: maduraiVenue },
   ],
 
   gift: {

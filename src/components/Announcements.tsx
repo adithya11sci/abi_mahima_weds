@@ -11,7 +11,7 @@ function Ticker() {
   const items = wedding.announcements.map((a) => `${a.emoji} ${a.text}`);
   const row = [...items, ...items];
   return (
-    <div className="relative mb-16 overflow-hidden border-y border-gold-400/40 bg-wine-800 py-3" aria-hidden="true">
+    <div className="relative mb-12 overflow-hidden sm:mb-16 border-y border-gold-400/40 bg-wine-800 py-3" aria-hidden="true">
       <div className="flex w-max animate-marquee gap-10 whitespace-nowrap">
         {row.map((t, i) => (
           <span key={i} className="flex items-center gap-10 text-xs font-bold uppercase tracking-[0.2em] text-gold-200">
@@ -67,9 +67,9 @@ function DramaMeter() {
   ];
 
   return (
-    <div className="card-luxe p-6 sm:p-10">
+    <div className="card-luxe p-5 sm:p-10">
       <p className="eyebrow text-center">Scientific experiment</p>
-      <h3 className="mt-3 text-center font-display text-3xl font-semibold text-wine-800 sm:text-4xl">The Official Drama-Meter™</h3>
+      <h3 className="mt-3 text-center font-display text-[1.75rem] font-semibold leading-tight text-wine-800 sm:text-4xl">The Official Drama-Meter™</h3>
       <div className="mt-8 grid grid-cols-2 items-end gap-4 sm:gap-10">
         {bars.map((b) => (
           <div key={b.key} className="flex flex-col items-center">
@@ -82,7 +82,7 @@ function DramaMeter() {
               {b.emoji}
             </motion.div>
             <div
-              className="relative h-48 w-16 overflow-hidden rounded-full border border-gold-300/60 bg-ivory-200 sm:w-20"
+              className="relative h-40 w-14 overflow-hidden rounded-full border border-gold-300/60 bg-ivory-200 sm:h-48 sm:w-20"
               role="meter"
               aria-label={`${b.name} drama level`}
               aria-valuemin={0}
@@ -180,9 +180,9 @@ function ReadyCheck() {
   };
 
   return (
-    <div className="card-luxe relative overflow-hidden p-6 text-center sm:p-10">
+    <div className="card-luxe relative overflow-hidden p-5 text-center sm:p-10">
       <p className="eyebrow">Vibe check</p>
-      <h3 className="mt-3 font-display text-3xl font-semibold text-wine-800 sm:text-4xl">Are you ready to celebrate?</h3>
+      <h3 className="mt-3 font-display text-[1.75rem] font-semibold leading-tight text-wine-800 sm:text-4xl">Are you ready to celebrate?</h3>
       <div className="relative z-10 mt-8 flex flex-col justify-center gap-3 sm:flex-row">
         <motion.button type="button" className="btn-gold" onClick={() => pick('yes')} whileHover={{ rotate: -2, scale: 1.04 }} whileTap={{ scale: 0.95 }}>
           Obviously YES!
@@ -229,7 +229,7 @@ export function Announcements() {
             <motion.article
               key={a.text}
               className={cn(
-                'card-luxe group cursor-default p-7 transition-shadow hover:shadow-glow',
+                'card-luxe group cursor-default p-6 transition-shadow hover:shadow-glow sm:p-7',
                 i === wedding.announcements.length - 1 && 'sm:col-span-2 lg:col-span-1',
               )}
               initial={{ opacity: 0, y: 50, rotate: i % 2 ? 2 : -2 }}
@@ -247,7 +247,7 @@ export function Announcements() {
                   {a.emoji}
                 </span>
               </div>
-              <p className="mt-5 font-display text-2xl font-medium leading-snug text-wine-800">{a.text}</p>
+              <p className="mt-4 font-display text-[1.4rem] font-medium leading-snug text-wine-800 sm:mt-5 sm:text-2xl">{a.text}</p>
             </motion.article>
           ))}
           <motion.div
@@ -260,7 +260,7 @@ export function Announcements() {
           </motion.div>
         </div>
 
-        <div className="mt-16 grid gap-6 lg:grid-cols-2">
+        <div className="mt-10 grid gap-5 sm:mt-16 sm:gap-6 lg:grid-cols-2">
           <DramaMeter />
           <ReadyCheck />
         </div>

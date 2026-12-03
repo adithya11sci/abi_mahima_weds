@@ -40,7 +40,7 @@ export function Portrait({ src, alt, initial, className, parallax = 60, priority
     >
       <div className="relative h-full w-full overflow-hidden rounded-t-full border border-gold-300/40">
         {showPhoto ? (
-          <motion.img
+          <motion.img referrerPolicy="no-referrer"
             src={src}
             alt={alt}
             loading={priority ? 'eager' : 'lazy'}

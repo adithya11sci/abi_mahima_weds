@@ -40,7 +40,7 @@ export function Location() {
                 {active === i && (
                   <motion.span layoutId="venue-pill" className="absolute inset-0 rounded-full bg-wine-700" transition={{ type: 'spring', stiffness: 300, damping: 30 }} />
                 )}
-                <span className="relative">{l.label}</span>
+                <span className="relative sm:hidden">{l.short}</span><span className="relative hidden sm:inline">{l.label}</span>
               </button>
             ))}
           </div>
@@ -51,13 +51,13 @@ export function Location() {
             key={active}
             id="venue-panel"
             role="tabpanel"
-            className="grid overflow-hidden rounded-[2rem] border border-gold-300/50 bg-white shadow-luxe lg:grid-cols-[1.4fr_1fr]"
+            className="grid overflow-hidden rounded-[1.5rem] sm:rounded-[2rem] border border-gold-300/50 bg-white shadow-luxe lg:grid-cols-[1.4fr_1fr]"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
             transition={{ duration: 0.45 }}
           >
-            <div className="relative h-[320px] bg-ivory-200 sm:h-[420px] lg:h-full lg:min-h-[460px]">
+            <div className="relative h-[280px] bg-ivory-200 sm:h-[420px] lg:h-full lg:min-h-[460px]">
               <iframe
                 title={`Map showing ${venue.name}`}
                 src={mapEmbedUrl(venue)}
@@ -68,7 +68,7 @@ export function Location() {
               />
             </div>
 
-            <div className="flex flex-col justify-center p-7 sm:p-10">
+            <div className="flex flex-col justify-center p-5 sm:p-10">
               <p className="eyebrow">{loc.label}</p>
               <h3 className="mt-3 font-display text-3xl font-semibold leading-tight text-wine-800 sm:text-4xl">{venue.name}</h3>
               <address className="mt-4 flex gap-3 not-italic leading-relaxed text-wine-900/75">
@@ -90,7 +90,7 @@ export function Location() {
                 </p>
               )}
 
-              <div className="mt-8 flex flex-col gap-3 sm:flex-row lg:flex-col xl:flex-row">
+              <div className="mt-6 flex flex-col gap-3 sm:mt-8 sm:flex-row lg:flex-col xl:flex-row">
                 <a href={directionsUrl(venue)} target="_blank" rel="noopener noreferrer" className="btn-wine flex-1">
                   <Navigation className="h-4 w-4" aria-hidden="true" /> Get directions
                 </a>

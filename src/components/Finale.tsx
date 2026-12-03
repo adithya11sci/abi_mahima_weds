@@ -34,7 +34,7 @@ export function Finale() {
   const lines = ['Two Families.', 'One Celebration.', 'A Lifetime of Memories.'];
 
   return (
-    <section id="finale" className="velvet relative overflow-hidden px-4 py-28 text-center sm:px-6 md:py-40" aria-labelledby="finale-title">
+    <section id="finale" className="velvet relative overflow-hidden px-5 pb-10 pt-20 text-center sm:px-6 sm:py-28 md:py-40" aria-labelledby="finale-title">
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(207,169,106,.25),transparent_65%)]" />
       <Sparkles count={30} />
       <Petals count={12} />
@@ -44,7 +44,7 @@ export function Finale() {
           <Monogram className="mx-auto w-24 text-[13px] sm:w-28" />
         </motion.div>
 
-        <h2 id="finale-title" className="mt-10 font-display text-4xl font-semibold leading-tight text-ivory-100 sm:text-6xl md:text-7xl">
+        <h2 id="finale-title" className="mt-8 font-display text-[2.2rem] font-semibold leading-tight text-ivory-100 sm:mt-10 sm:text-6xl md:text-7xl">
           {lines.map((l, i) => (
             <motion.span
               key={l}
@@ -60,7 +60,7 @@ export function Finale() {
         </h2>
 
         <motion.p
-          className="mx-auto mt-8 max-w-lg text-lg text-ivory-200/80"
+          className="mx-auto mt-6 max-w-lg text-base text-ivory-200/80 sm:mt-8 sm:text-lg"
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
@@ -76,7 +76,7 @@ export function Finale() {
           viewport={{ once: true }}
           transition={{ delay: 1.1, duration: 0.8, ease }}
         >
-          <p className="font-script text-5xl text-gold-200 sm:text-6xl">
+          <p className="font-script text-[2.6rem] leading-tight text-gold-200 sm:text-6xl">
             {wedding.bride.shortName} <span className="text-blush-300">&amp;</span> {wedding.groom.shortName}
           </p>
           <p className="mt-3 text-xs font-bold uppercase tracking-luxe text-ivory-200/70">{wedding.weddingDateLabel}</p>
@@ -85,7 +85,7 @@ export function Finale() {
         <motion.button
           type="button"
           onClick={share}
-          className="btn-gold mt-12 px-8 py-4"
+          className="btn-gold mt-10 w-full max-w-xs px-8 py-4 sm:mt-12 sm:w-auto sm:max-w-none"
           whileHover={{ scale: 1.05 }}
           whileTap={{ scale: 0.96 }}
           aria-live="polite"
@@ -95,7 +95,7 @@ export function Finale() {
         </motion.button>
       </div>
 
-      <footer className="relative mt-24 text-[0.7rem] uppercase tracking-[0.25em] text-ivory-200/40">
+      <footer className="relative mt-16 text-[0.65rem] sm:mt-24 sm:text-[0.7rem] uppercase tracking-[0.25em] text-ivory-200/40">
         Made with love, chai &amp; a little drama <span aria-hidden="true">✨</span>
       </footer>
     </section>

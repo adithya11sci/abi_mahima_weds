@@ -12,8 +12,9 @@ export function Hero({ entered }: { entered: boolean }) {
   const ref = useRef<HTMLElement>(null);
   const reduce = useReducedMotion();
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] });
-  const textY = useTransform(scrollYProgress, [0, 1], reduce ? [0, 0] : [0, 160]);
-  const fade = useTransform(scrollYProgress, [0, 0.7], [1, 0]);
+  const stacked = typeof window !== 'undefined' && window.innerWidth < 1024;
+  const textY = useTransform(scrollYProgress, [0, 1], reduce || stacked ? [0, 0] : [0, 160]);
+  const fade = useTransform(scrollYProgress, [0, 0.7], stacked ? [1, 1] : [1, 0]);
 
   const show = entered ? 'show' : 'hidden';
   const item = {
@@ -25,7 +26,7 @@ export function Hero({ entered }: { entered: boolean }) {
     <section
       ref={ref}
       id="home"
-      className="grain relative flex min-h-[100svh] items-center overflow-hidden bg-gradient-to-b from-ivory-100 via-blush-100 to-ivory-100 px-4 pb-16 pt-28 sm:px-6"
+      className="grain relative flex min-h-[100svh] items-center overflow-hidden bg-gradient-to-b from-ivory-100 via-blush-100 to-ivory-100 px-5 pb-14 pt-14 sm:px-6 sm:pb-16 sm:pt-24"
       aria-label="Welcome"
     >
       <div className="jaali pointer-events-none absolute inset-0 opacity-60" />
@@ -34,7 +35,7 @@ export function Hero({ entered }: { entered: boolean }) {
         <Sparkles count={14} />
       </div>
 
-      <div className="container-luxe relative z-10 grid items-center gap-14 lg:grid-cols-[1.1fr_1fr]">
+      <div className="container-luxe relative z-10 grid items-center gap-10 lg:gap-14 lg:grid-cols-[1.1fr_1fr]">
         <motion.div style={{ y: textY, opacity: fade }} className="text-center lg:text-left">
           <motion.p className="eyebrow" variants={item} custom={0} initial="hidden" animate={show}>
             The wedding celebration of
@@ -44,11 +45,11 @@ export function Hero({ entered }: { entered: boolean }) {
           </motion.div>
 
           <h1 className="font-display font-semibold leading-[0.9] text-wine-800">
-            <motion.span className="block text-[3.4rem] sm:text-7xl xl:text-8xl" variants={item} custom={1} initial="hidden" animate={show}>
+            <motion.span className="block text-[3.1rem] sm:text-7xl xl:text-8xl" variants={item} custom={1} initial="hidden" animate={show}>
               {wedding.bride.shortName}
             </motion.span>
             <motion.span
-              className="my-1 block font-script text-5xl font-normal text-gold-500 sm:text-6xl"
+              className="my-1 block font-script text-[2.6rem] font-normal text-gold-500 sm:text-6xl"
               variants={item}
               custom={1.5}
               initial="hidden"
@@ -56,13 +57,13 @@ export function Hero({ entered }: { entered: boolean }) {
             >
               weds
             </motion.span>
-            <motion.span className="block text-[3.4rem] sm:text-7xl xl:text-8xl" variants={item} custom={2} initial="hidden" animate={show}>
+            <motion.span className="block text-[3.1rem] sm:text-7xl xl:text-8xl" variants={item} custom={2} initial="hidden" animate={show}>
               {wedding.groom.shortName}
             </motion.span>
           </h1>
 
           <motion.p
-            className="mx-auto mt-8 max-w-md text-base leading-relaxed text-wine-900/70 lg:mx-0"
+            className="mx-auto mt-6 max-w-md text-[0.95rem] leading-relaxed text-wine-900/70 sm:mt-8 sm:text-base lg:mx-0"
             variants={item}
             custom={3}
             initial="hidden"
@@ -88,7 +89,7 @@ export function Hero({ entered }: { entered: boolean }) {
         </motion.div>
 
         <motion.div
-          className="relative mx-auto h-[420px] w-full max-w-[420px] sm:h-[520px] sm:max-w-[480px]"
+          className="relative mx-auto h-[340px] w-full max-w-[320px] sm:h-[520px] sm:max-w-[480px]"
           initial={{ opacity: 0, scale: 0.92 }}
           animate={entered ? { opacity: 1, scale: 1 } : {}}
           transition={{ duration: 1.4, ease, delay: 0.3 }}
@@ -123,7 +124,7 @@ export function Hero({ entered }: { entered: boolean }) {
           )}
           <div className="absolute left-1/2 top-1/2 z-10 -translate-x-1/2 -translate-y-1/2" aria-hidden="true">
             <motion.div
-              className="flex h-20 w-20 items-center justify-center rounded-full border border-gold-300 bg-ivory-50 font-script text-3xl text-wine-700 shadow-glow"
+              className="flex h-14 w-14 items-center justify-center rounded-full border border-gold-300 bg-ivory-50 font-script text-2xl sm:h-20 sm:w-20 sm:text-3xl text-wine-700 shadow-glow"
               animate={reduce ? undefined : { rotate: [0, 6, -6, 0] }}
               transition={{ repeat: Infinity, duration: 6, ease: 'easeInOut' }}
             >
@@ -135,7 +136,7 @@ export function Hero({ entered }: { entered: boolean }) {
 
       <motion.a
         href="#couple"
-        className="absolute bottom-6 left-1/2 z-10 flex -translate-x-1/2 flex-col items-center gap-1 text-[0.65rem] font-bold uppercase tracking-luxe text-wine-700/70"
+        className="absolute bottom-6 left-1/2 z-10 hidden -translate-x-1/2 sm:flex flex-col items-center gap-1 text-[0.65rem] font-bold uppercase tracking-luxe text-wine-700/70"
         initial={{ opacity: 0 }}
         animate={entered ? { opacity: 1 } : {}}
         transition={{ delay: 1.6 }}

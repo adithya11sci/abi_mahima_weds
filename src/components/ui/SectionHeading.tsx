@@ -13,25 +13,25 @@ interface Props {
 export function SectionHeading({ eyebrow, title, subtitle, light, id }: Props) {
   return (
     <motion.header
-      className="mx-auto mb-14 max-w-3xl text-center md:mb-20"
+      className="mx-auto mb-10 max-w-3xl text-center sm:mb-14 md:mb-20"
       initial={{ opacity: 0, y: 30 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '-80px' }}
       transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
     >
       <p className="eyebrow">{eyebrow}</p>
-      <Ornament className="mx-auto my-5" />
+      <Ornament className="mx-auto my-4 sm:my-5" />
       <h2
         id={id}
         className={cn(
-          'font-display text-[2.4rem] font-semibold leading-[1.05] sm:text-5xl md:text-6xl',
+          'font-display text-[2.1rem] font-semibold leading-[1.08] sm:text-5xl md:text-6xl',
           light ? 'text-ivory-100' : 'text-wine-800',
         )}
       >
         {title}
       </h2>
       {subtitle && (
-        <p className={cn('mx-auto mt-5 max-w-xl text-base leading-relaxed md:text-lg', light ? 'text-ivory-200/80' : 'text-wine-900/70')}>
+        <p className={cn('mx-auto mt-4 max-w-xl text-[0.95rem] leading-relaxed sm:mt-5 sm:text-base md:text-lg', light ? 'text-ivory-200/80' : 'text-wine-900/70')}>
           {subtitle}
         </p>
       )}

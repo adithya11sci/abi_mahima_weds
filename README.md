@@ -29,7 +29,9 @@ All names, dates, venues, photos, payment details and copy are in **`src/config/
 
 When you run `npm run dev`, the browser console lists everything that hasn't been provided yet.
 
-Put images in `public/photos/` and reference them as `/photos/name.jpg`. Keep each one under about 400 KB (WebP or JPG, at most 2000 px on the long edge).
+**Photos from Google Drive:** share the photo (or its folder) as "Anyone with the link", copy the file ID (the long part of `drive.google.com/file/d/<ID>/view`), and use `drive('<ID>')`, e.g. `photo: drive('1jq0P3Cz…')`. For gallery items: `{ src: drive('<ID>'), alt: 'Mahimaa and Abimanyu', category: 'Couple' }`.
+
+Or put images in `public/photos/` and reference them as `/photos/name.jpg`. Keep each one under about 400 KB (WebP or JPG, at most 2000 px on the long edge).
 
 ### Already filled in from the printed invitation
 - Reception: Sunday 31 Jan 2027, 6:00 pm onwards, Sri Venkataachalapathy Palace A/c, Veppampattu, Chennai

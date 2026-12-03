@@ -8,12 +8,17 @@ interface Props {
   className?: string;
 }
 
+/** Fewer particles on phones keeps scrolling buttery on low-end devices. */
+function isSmallScreen() {
+  return typeof window !== 'undefined' && window.innerWidth < 640;
+}
+
 /** Floating rose petals — pure CSS animation so it stays smooth on low-end phones. */
 export function Petals({ count = 18, className }: Props) {
   const reduce = useReducedMotion();
   const petals = useMemo(
     () =>
-      Array.from({ length: count }, (_, i) => ({
+      Array.from({ length: isSmallScreen() ? Math.ceil(count * 0.55) : count }, (_, i) => ({
         id: i,
         left: Math.random() * 100,
         size: 10 + Math.random() * 14,

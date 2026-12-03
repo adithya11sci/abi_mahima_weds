@@ -59,7 +59,7 @@ export function Rsvp() {
             {status.state === 'done' ? (
               <motion.div
                 key="done"
-                className="card-luxe overflow-hidden p-10 text-center"
+                className="card-luxe overflow-hidden p-7 text-center sm:p-10"
                 initial={{ opacity: 0, scale: 0.9 }}
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ type: 'spring', stiffness: 160, damping: 16 }}
@@ -73,7 +73,7 @@ export function Rsvp() {
                 >
                   <PartyPopper className="h-9 w-9" aria-hidden="true" />
                 </motion.div>
-                <h3 className="mt-6 font-display text-4xl font-semibold text-wine-800">
+                <h3 className="mt-6 font-display text-3xl font-semibold text-wine-800 sm:text-4xl">
                   {status.attending ? `See you there, ${status.name}!` : `We’ll miss you, ${status.name}!`}
                 </h3>
                 <p className="mx-auto mt-3 max-w-md text-wine-900/70">
@@ -90,7 +90,7 @@ export function Rsvp() {
                 key="form"
                 onSubmit={onSubmit}
                 noValidate
-                className="card-luxe space-y-6 p-6 sm:p-10"
+                className="card-luxe space-y-6 p-5 sm:p-10"
                 initial={{ opacity: 0, y: 30 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -20 }}

@@ -11,7 +11,7 @@ export function MusicToggle({ playing, onToggle }: Props) {
     <motion.button
       type="button"
       onClick={onToggle}
-      className="fixed bottom-5 right-5 z-40 flex h-12 w-12 items-center justify-center rounded-full border border-gold-300/70 bg-wine-800 text-gold-200 shadow-glow"
+      className="fixed bottom-[max(1rem,env(safe-area-inset-bottom))] right-4 z-40 flex h-12 w-12 sm:right-5 items-center justify-center rounded-full border border-gold-300/70 bg-wine-800 text-gold-200 shadow-glow"
       initial={{ scale: 0 }}
       animate={{ scale: 1 }}
       whileTap={{ scale: 0.9 }}
