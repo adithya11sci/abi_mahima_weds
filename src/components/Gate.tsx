@@ -1,4 +1,4 @@
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
+import { AnimatePresence, MotionConfig, motion } from 'framer-motion';
 import { useEffect, useRef, useState } from 'react';
 import { Heart } from 'lucide-react';
 import { wedding } from '../config/wedding';
@@ -15,14 +15,15 @@ interface Props {
 const ease: [number, number, number, number] = [0.22, 1, 0.36, 1];
 const curtainEase: [number, number, number, number] = [0.76, 0, 0.24, 1];
 /** How long the closed curtain + names are shown before opening by themselves. */
-const AUTO_OPEN_MS = 1900;
+const AUTO_OPEN_MS = 2200;
 
 /**
  * Grand entrance: velvet curtains with the couple's names that part automatically
  * (no tap required). Tapping anywhere simply opens them sooner.
  */
 export function Gate({ onOpen, onRevealed }: Props) {
-  const reduce = useReducedMotion();
+  // The entrance always plays (it is short and gentle), even with reduced-motion/battery-saver on.
+  const reduce = false;
   const [opening, setOpening] = useState(false);
   const opened = useRef(false);
 
@@ -42,6 +43,7 @@ export function Gate({ onOpen, onRevealed }: Props) {
   const curtain = { duration: reduce ? 0.4 : 1.6, ease: curtainEase, delay: reduce ? 0 : 0.25 };
 
   return (
+    <MotionConfig reducedMotion="never">
     <div
       className="fixed inset-0 z-[60] cursor-pointer overflow-hidden"
       onClick={open}
@@ -127,5 +129,6 @@ export function Gate({ onOpen, onRevealed }: Props) {
         )}
       </AnimatePresence>
     </div>
+    </MotionConfig>
   );
 }
