@@ -22,14 +22,17 @@ All names, dates, venues, photos, payment details and copy are in **`src/config/
 | Bride and groom photos | `bride.photo`, `groom.photo` | A gold initial crest is shown instead. No stand-in faces. |
 | Hero couple photo | `heroPhoto` | The bride and groom portraits are shown instead |
 | Engagement, Mehendi, Haldi | `events[]` → `start`, `venue`, `timeLabel` | The event stays hidden until it has both a date and a venue |
-| Gallery | `gallery[]` | The whole section and its nav link are hidden |
+| Funny polaroids | `funnyPhotos[]` (photo + caption + sticker) | The "Caught on Camera" section is hidden |
+| Funny polls | `polls[]` | The polls section is hidden |
 | Background music | `music` | The music toggle is hidden |
 | UPI QR | `gift.qrImage` | Step-by-step "pay to phone number" instructions are shown instead |
 | UPI ID | `gift.upiId`, `gift.payeeName` | The "Pay via UPI" and "Copy UPI ID" buttons are hidden |
 
 When you run `npm run dev`, the browser console lists everything that hasn't been provided yet.
 
-**Photos from Google Drive:** share the photo (or its folder) as "Anyone with the link", copy the file ID (the long part of `drive.google.com/file/d/<ID>/view`), and use `drive('<ID>')`, e.g. `photo: drive('1jq0P3Cz…')`. For gallery items: `{ src: drive('<ID>'), alt: 'Mahimaa and Abimanyu', category: 'Couple' }`.
+**Photos from Google Drive:** share the photo (or its folder) as "Anyone with the link", copy the file ID (the long part of `drive.google.com/file/d/<ID>/view`), and use `drive('<ID>')`, e.g. `photo: drive('1jq0P3Cz…')`.
+
+**Ghibli-style versions:** to use illustrated or Ghibli-style versions of the "Caught on Camera" photos, upload them to Drive, then swap the ID inside `drive(...)` for each `funnyPhotos` entry.
 
 Or put images in `public/photos/` and reference them as `/photos/name.jpg`. Keep each one under about 400 KB (WebP or JPG, at most 2000 px on the long edge).
 
@@ -56,13 +59,15 @@ Check that the map pins land on the right buildings. If one doesn't, change that
    - Open `/#/admin` and sign in. You can see all responses and the expected headcount, and export them as CSV.
    - Turn off public sign-ups in Authentication settings.
 
+The same SQL file also creates the poll tables. Anyone can vote, and everyone sees only the totals (through the `poll_counts()` function), never individual votes. Each phone gets one vote per poll. If a vote doesn't save, the poll says so and lets the guest try again. If Supabase isn't set up, guests still get the funny reaction, but no percentages are shown.
+
 Guests can only *insert* RSVPs. Only accounts listed as admins can read them, which is enforced by row-level security. If Supabase isn't configured, the form shows an error instead of a fake success message.
 
 ## Deploying on Vercel
 1. Push this folder to a GitHub repo, then on vercel.com choose **Add New → Project** and import it. Vercel detects Vite automatically (build command `npm run build`, output folder `dist`).
 2. Under **Settings → Environment Variables**, add the three variables below, then redeploy.
 - Set `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY` and `VITE_SITE_URL`.
-- Add a 1200×630 `public/og-image.png` (ideally a couple photo with names and date). WhatsApp and Instagram show it as the link preview once `VITE_SITE_URL` is set.
+- The link preview (WhatsApp, Instagram) already uses the couple photo CDJ00080. To change it, edit `PREVIEW_IMAGE` in `vite.config.ts`.
 
 ## Features
 - **Curtain entrance:** velvet curtains open when the guest taps "Enter". Music only starts after that tap.
@@ -71,6 +76,7 @@ Guests can only *insert* RSVPs. Only accounts listed as admins can read them, wh
 - **Events timeline:** a scroll-filled timeline. Each event has Google Maps directions and an "Add to Google Calendar" link.
 - **Venues:** a tab for each venue, with an embedded map, directions (opens the Maps app on phones) and copy address.
 - **Countdown:** flip-style digits. At zero it shows "THE CELEBRATION HAS BEGUN! 🎉".
-- **Gallery:** masonry layout with category filters, lazy loading, and a lightbox with swipe and keyboard controls.
+- **Caught on Camera:** tilted polaroids of real photos with handwritten joke captions. Swipe through them on phones.
+- **The Great Wedding Poll:** six funny polls with live results, a progress bar, and a "Certified Wedding Gossip Expert" badge for answering all of them.
 - **Gift box:** UPI gift section. **RSVP:** saves to Supabase. **Closing section:** share button with native share and copy-link fallback.
 - **Accessibility:** respects `prefers-reduced-motion`, uses semantic landmarks and labelled controls, and has 44 px touch targets.

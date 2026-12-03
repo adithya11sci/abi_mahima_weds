@@ -9,7 +9,7 @@
  *   • Any optional value left as `null` is simply NOT rendered (no "coming soon"
  *     placeholders leak into production).
  *   • An event without a `start` date AND a `venue` is hidden from the timeline.
- *   • The gallery section is hidden while `gallery` is empty.
+ *   • "Caught on Camera" and the polls hide themselves when their lists are empty.
  *   • The UPI "Pay" and "Copy UPI ID" buttons only appear once `gift.upiId`
  *     is filled in with the family's verified UPI ID.
  *   • The QR only appears once `gift.qrImage` points to the family's real QR.
@@ -46,13 +46,22 @@ export interface WeddingEvent {
   note: string | null;
 }
 
-export interface GalleryPhoto {
-  /** Grid-sized image (keep it light for mobile). */
+/** A polaroid in the "Caught on Camera" section. Swap `src` for a Ghibli-style version any time. */
+export interface FunnyPhoto {
   src: string;
-  /** Optional high-resolution version for the full-screen viewer. */
-  full?: string;
   alt: string;
-  category: 'Bride' | 'Groom' | 'Couple' | 'Engagement' | 'Pre-wedding' | 'Candid';
+  caption: string;
+  sticker: string;
+}
+
+export interface Poll {
+  /** Stable ID — votes are stored against it, so don't rename after launch. */
+  id: string;
+  emoji: string;
+  question: string;
+  options: { id: string; label: string; reaction: string }[];
+  /** Card colour theme. */
+  theme: 'wine' | 'forest' | 'gold' | 'blush';
 }
 
 // ── Venues (taken verbatim from the printed invitation) ─────────────────────
@@ -78,38 +87,16 @@ const maduraiVenue: Venue = {
  */
 export const drive = (id: string, width = 1600) => `https://lh3.googleusercontent.com/d/${id}=w${width}`;
 
-/** Gallery entry from a Drive file ID: light image for the grid, sharp one for the viewer. */
-const shot = (id: string, alt: string, category: GalleryPhoto['category']): GalleryPhoto => ({
-  src: drive(id, 800),
-  full: drive(id, 2000),
-  alt,
-  category,
-});
-
 // Photos from the engagement shoot (Drive folder "Sabarees"), referenced by file name → ID.
 const PHOTOS = {
-  CDJ00005: '156aDqmw0ANSNO2CWwJo1GIf-_diT-vAA',
   CDJ00015: '1vevbgv2W8mGxwkm44DtIQwoXtvtgdoIY',
   CDJ00020: '1e7PF3dPjILGsWb3T1nWmVDsRamOQEL3P',
-  CDJ00030: '1m698-JHAQvrJrPyEwVGWtcsQF4RCwToI',
-  CDJ00035: '1vxQ-6mkiTxzEMkIwJZ1xF6iXgqp7nL8v',
-  CDJ00040: '1ZKCMgGejYaTeEgjxpUXRn25SVr310IuT',
-  CDJ00050: '1hmYAcVBW4j69J1HrRSXjEdH2IvnlNnFY',
   CDJ00060: '1YzSHD9-aIMSQbV87FIcb_FpbfxLNMfI6',
   CDJ00065: '1IIcdLn_H5I6RhZ_oWlx3m9XHjlT7dyum',
-  CDJ00070: '1rvZ_6Dh79XrVA8QdMML5o-sLgvcGsVL0',
-  CDJ00075: '1wOsHcd5YsWgQ0BCjCXeILmSKVqEvsgpd',
   CDJ00080: '1u-s_AM5b6RNDrNiyX3oyKB_yyocaWNit',
-  CDJ00085: '1-hnSDbDNtr4vW3unfnlZUaywmXH0HEW8',
-  CDJ00090: '1cPw3lx6EDXnSM3rZQaBHeF3aDjQqAJhZ',
   CDJ00095: '1CnSDD453VsCbqVXUY5WPeQPMcO1LF4TT',
-  CDJ00100: '11LDU94I3CjIvAi21U5Gzm07zW5Y2d-9W',
   CDJ00105: '1LStUPLH9cfIjV4vivhPZnRGnIL2qsN8N',
   CDJ00110: '1YiTftJjYdVszlmJ8O3GM-noPfSDUpHV5',
-  CDJ09705: '1egdzygV-kWaQ5LftJ8RkCAkn8ptNzmZm',
-  CDJ09725: '1-1r6kgWeHgOjCeHX23GpjxK9vIJaDTx1',
-  CDJ09735: '15jV3YLTAWRixBIOHQhZDlaTN1XrrV56g',
-  CDJ09745: '1_wsWMciLGqzBAmStUXcKO6zsMNpwP-1n',
 };
 
 export const wedding = {
@@ -248,28 +235,119 @@ export const wedding = {
     qrImage: null as string | null,
   },
 
-  /** Real photos only. The gallery section stays hidden while this is empty. */
-  gallery: [
-    shot(PHOTOS.CDJ00085, 'Mahimaa and Abimanyu sharing a quiet moment', 'Couple'),
-    shot(PHOTOS.CDJ00005, 'Mahimaa in a pink and orange silk saree', 'Bride'),
-    shot(PHOTOS.CDJ00105, 'Mahimaa and Abimanyu laughing together', 'Couple'),
-    shot(PHOTOS.CDJ00065, 'Abimanyu smiling in a cream kurta', 'Groom'),
-    shot(PHOTOS.CDJ00110, 'The couple showing their engagement rings', 'Engagement'),
-    shot(PHOTOS.CDJ00040, 'Mahimaa, bridal portrait', 'Bride'),
-    shot(PHOTOS.CDJ00090, 'Abimanyu and Mahimaa, candid', 'Couple'),
-    shot(PHOTOS.CDJ09725, 'Mahimaa and Abimanyu greeting guests at the engagement', 'Engagement'),
-    shot(PHOTOS.CDJ00020, 'Mahimaa adjusting her earrings', 'Bride'),
-    shot(PHOTOS.CDJ00100, 'Abimanyu and Mahimaa looking at each other', 'Couple'),
-    shot(PHOTOS.CDJ00070, 'Abimanyu, full-length portrait', 'Groom'),
-    shot(PHOTOS.CDJ09735, 'Exchange of garlands at the engagement', 'Engagement'),
-    shot(PHOTOS.CDJ00035, 'Bridal jewellery details', 'Bride'),
-    shot(PHOTOS.CDJ00075, 'Mahimaa and Abimanyu, couple portrait', 'Couple'),
-    shot(PHOTOS.CDJ09705, 'The engagement rings', 'Engagement'),
-    shot(PHOTOS.CDJ00050, 'Mahimaa, profile portrait', 'Bride'),
-    shot(PHOTOS.CDJ00095, 'The couple sharing a smile', 'Couple'),
-    shot(PHOTOS.CDJ09745, 'Mahimaa and Abimanyu after exchanging garlands', 'Engagement'),
-    shot(PHOTOS.CDJ00030, 'Mahimaa, smiling portrait', 'Bride'),
-  ] as GalleryPhoto[],
+  /**
+   * "Caught on Camera" polaroids with funny captions.
+   * Made Ghibli-style versions of these photos? Upload them to Drive (shared as "Anyone with the link")
+   * and swap the ID inside drive(...) — nothing else needs to change.
+   */
+  funnyPhotos: [
+    {
+      src: drive(PHOTOS.CDJ00105, 900),
+      alt: 'Mahimaa and Abimanyu laughing together',
+      caption: 'Him: “I’ll plan the honeymoon.”\nHer: *already has a 47-slide PowerPoint.*',
+      sticker: '😂',
+    },
+    {
+      src: drive(PHOTOS.CDJ00095, 900),
+      alt: 'Abimanyu smiling at Mahimaa',
+      caption: 'When she says “do whatever you want”… and he knows it’s a trap.',
+      sticker: '🪤',
+    },
+    {
+      src: drive(PHOTOS.CDJ00110, 900),
+      alt: 'The couple showing their engagement rings',
+      caption: 'Proof of purchase. No returns. No exchanges. Lifetime warranty.',
+      sticker: '💍',
+    },
+    {
+      src: drive(PHOTOS.CDJ00065, 900),
+      alt: 'Abimanyu grinning in a cream kurta',
+      caption: 'The groom practising his “I’m totally not nervous” face.',
+      sticker: '😅',
+    },
+    {
+      src: drive(PHOTOS.CDJ00020, 900),
+      alt: 'Mahimaa adjusting her earrings and smiling',
+      caption: 'The bride when the groom says he’s “just 5 minutes away.”',
+      sticker: '⏰',
+    },
+  ] as FunnyPhoto[],
+
+  /** Funny polls. Votes are saved in Supabase (see supabase/schema.sql) and shown live to everyone. */
+  polls: [
+    {
+      id: 'cry-first',
+      emoji: '😭',
+      theme: 'wine',
+      question: 'Who will cry first at the wedding?',
+      options: [
+        { id: 'bride', label: 'Mahimaa', reaction: 'Happy tears allowed. Tissues are the groom’s responsibility.' },
+        { id: 'groom', label: 'Abimanyu', reaction: 'Real men cry at the muhurtham. It’s science.' },
+        { id: 'mothers', label: 'The mothers', reaction: 'Correct. They started crying at the engagement.' },
+        { id: 'me', label: 'Me, obviously', reaction: 'Bring waterproof makeup. And a hanky.' },
+      ],
+    },
+    {
+      id: 'late-muhurtham',
+      emoji: '⏰',
+      theme: 'forest',
+      question: 'Who’ll be late for the 6 AM muhurtham?',
+      options: [
+        { id: 'groom', label: 'The groom', reaction: 'Alarms set: 47. Alarms snoozed: 46.' },
+        { id: 'friends', label: 'Groom’s friends', reaction: 'They’ll arrive just in time for breakfast.' },
+        { id: 'bride', label: 'The bride', reaction: 'Bridal makeup waits for no clock.' },
+        { id: 'nobody', label: 'Nobody. The priest is scary.', reaction: 'Respect. The priest runs on IST — Indian STRICT Time.' },
+      ],
+    },
+    {
+      id: 'remote',
+      emoji: '📺',
+      theme: 'gold',
+      question: 'Who controls the TV remote after marriage?',
+      options: [
+        { id: 'bride', label: 'Mahimaa', reaction: 'Correct. It was in the official announcement.' },
+        { id: 'groom', label: 'Abimanyu', reaction: 'Bless your optimistic heart. 🫶' },
+        { id: 'mom', label: 'Whoever’s mother is visiting', reaction: 'The real power move.' },
+        { id: 'sofa', label: 'Nobody. It’s lost in the sofa.', reaction: 'Married life, explained in one sentence.' },
+      ],
+    },
+    {
+      id: 'coming-for',
+      emoji: '🍛',
+      theme: 'blush',
+      question: 'Be honest. What are you coming for?',
+      options: [
+        { id: 'couple', label: 'The couple, obviously', reaction: 'Awww. (We know it’s the biryani.)' },
+        { id: 'food', label: 'Food. Just food.', reaction: 'Honesty rewarded. Extra payasam for you.' },
+        { id: 'dance', label: 'The dance floor', reaction: 'Stretch now. Thank us later. 💃' },
+        { id: 'insta', label: 'Photos for Instagram', reaction: 'Lighting is confirmed. Outfit check?' },
+      ],
+    },
+    {
+      id: 'wins-arguments',
+      emoji: '🥊',
+      theme: 'wine',
+      question: 'Who will win the arguments after marriage?',
+      options: [
+        { id: 'bride-1', label: 'Mahimaa', reaction: 'Obviously.' },
+        { id: 'bride-2', label: 'Mahimaa (again)', reaction: 'Obviously, again.' },
+        { id: 'bride-3', label: 'Definitely Mahimaa', reaction: 'The people have spoken.' },
+        { id: 'groom', label: 'Abimanyu', reaction: 'Brave vote. Very brave. 🫡' },
+      ],
+    },
+    {
+      id: 'i-love-you',
+      emoji: '💌',
+      theme: 'forest',
+      question: 'Who said “I love you” first?',
+      options: [
+        { id: 'bride', label: 'Mahimaa', reaction: 'Bold. Confident. Iconic.' },
+        { id: 'groom', label: 'Abimanyu', reaction: 'He rehearsed it 200 times in the mirror.' },
+        { id: 'stars', label: 'The horoscopes did', reaction: 'Matched by the stars, approved by the aunties.' },
+        { id: 'unknown', label: 'Still under investigation', reaction: 'Our detectives are on it. 🕵️' },
+      ],
+    },
+  ] as Poll[],
 
   announcements: [
     { emoji: '📺', tag: 'Breaking News', text: 'Two people have decided to share one Netflix account forever.' },
@@ -299,7 +377,6 @@ export function warnAboutMissingContent() {
   if (!wedding.groom.photo) missing.push('groom.photo');
   if (!wedding.gift.qrImage) missing.push('gift.qrImage (family UPI QR)');
   if (!wedding.gift.upiId) missing.push('gift.upiId (verified UPI ID)');
-  if (wedding.gallery.length === 0) missing.push('gallery (section hidden)');
   if (!wedding.music) missing.push('music (toggle hidden)');
   wedding.events.filter((e) => !e.start || !e.venue).forEach((e) => missing.push(`events.${e.id} (hidden)`));
   if (missing.length) {

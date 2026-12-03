@@ -40,5 +40,36 @@ create policy "admins can read admin list"
   to authenticated
   using (email = auth.jwt() ->> 'email');
 
+-- ── Funny polls ──────────────────────────────────────────────────────────────
+-- Anyone can vote; nobody can read individual rows — only the totals via poll_counts().
+create table if not exists public.poll_votes (
+  id          bigint generated always as identity primary key,
+  created_at  timestamptz not null default now(),
+  poll_id     text not null check (char_length(poll_id) between 1 and 40),
+  option_id   text not null check (char_length(option_id) between 1 and 40)
+);
+
+alter table public.poll_votes enable row level security;
+
+drop policy if exists "anyone can vote" on public.poll_votes;
+create policy "anyone can vote"
+  on public.poll_votes for insert
+  to anon, authenticated
+  with check (true);
+
+create or replace function public.poll_counts()
+returns table (poll_id text, option_id text, votes bigint)
+language sql
+stable
+security definer
+set search_path = public
+as $$
+  select v.poll_id, v.option_id, count(*)::bigint
+  from public.poll_votes v
+  group by v.poll_id, v.option_id;
+$$;
+
+grant execute on function public.poll_counts() to anon, authenticated;
+
 -- After creating the admin user in Authentication → Users, add their email:
 -- insert into public.rsvp_admins (email) values ('family-admin@example.com');

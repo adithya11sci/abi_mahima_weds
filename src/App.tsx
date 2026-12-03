@@ -8,7 +8,8 @@ import { Announcements } from './components/Announcements';
 import { Events } from './components/Events';
 import { Countdown } from './components/Countdown';
 import { Location } from './components/Location';
-import { Gallery } from './components/Gallery';
+import { CaughtOnCamera } from './components/CaughtOnCamera';
+import { Polls } from './components/Polls';
 import { Gift } from './components/Gift';
 import { Rsvp } from './components/Rsvp';
 import { Finale } from './components/Finale';
@@ -76,11 +77,12 @@ function Invitation() {
       <main aria-hidden={!entered}>
         <Hero entered={entered} />
         <Couple />
+        <CaughtOnCamera />
         <Announcements />
         <Events />
+        <Polls />
         <Countdown />
         <Location />
-        <Gallery />
         <Gift />
         <Rsvp />
         <Finale />

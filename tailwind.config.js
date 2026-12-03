@@ -41,6 +41,7 @@ export default {
       fontFamily: {
         display: ['"Cormorant Garamond"', 'Georgia', 'serif'],
         script: ['"Pinyon Script"', '"Cormorant Garamond"', 'cursive'],
+        hand: ['Caveat', '"Comic Sans MS"', 'cursive'],
         sans: ['Manrope', 'system-ui', 'sans-serif'],
       },
       letterSpacing: {

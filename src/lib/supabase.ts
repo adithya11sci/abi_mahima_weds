@@ -23,6 +23,28 @@ export interface RsvpRow extends RsvpInput {
 
 export class RsvpError extends Error {}
 
+/** pollId → optionId → vote count */
+export type PollCounts = Record<string, Record<string, number>>;
+
+/** Live vote totals for every poll (via the `poll_counts` SQL function). Null when unavailable. */
+export async function fetchPollCounts(): Promise<PollCounts | null> {
+  if (!supabase) return null;
+  const { data, error } = await supabase.rpc('poll_counts');
+  if (error || !Array.isArray(data)) return null;
+  const counts: PollCounts = {};
+  for (const row of data as { poll_id: string; option_id: string; votes: number | string }[]) {
+    (counts[row.poll_id] ??= {})[row.option_id] = Number(row.votes);
+  }
+  return counts;
+}
+
+/** Saves one vote. Throws if it could not be stored. */
+export async function castVote(pollId: string, optionId: string) {
+  if (!supabase) return;
+  const { error } = await supabase.from('poll_votes').insert({ poll_id: pollId, option_id: optionId });
+  if (error) throw new Error('vote failed');
+}
+
 export async function submitRsvp(input: RsvpInput) {
   if (!supabase) {
     throw new RsvpError(
