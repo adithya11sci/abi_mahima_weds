@@ -123,7 +123,7 @@ export const wedding = {
     fullName: 'M.B. Mahimaa',
     qualification: 'B.E.',
     /** Drive photo or a local path such as '/photos/bride.jpg' */
-    photo: drive(PHOTOS.CDJ00015) as string | null,
+    photo: '/photos/bride.jpg' as string | null,
     title: 'The Bride',
     quip: 'Beautiful, talented, and now officially in charge of the remote.',
   },
